@@ -1,0 +1,11 @@
+# Only needed if you deploy with the command line (npx wrangler deploy). The dashboard steps in README.md need no files.
+name = "geeta-voice"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGIN = "https://anandu-kp.github.io"
+# MODEL = "@cf/google/gemma-4-26b-a4b-it"   # optional: another Workers AI chat model

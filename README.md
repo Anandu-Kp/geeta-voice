@@ -10,7 +10,9 @@ Speak or type; replies are read aloud in a slow, deep voice over a soft tanpura 
   `get_verses`. To show a verse it writes a marker such as `[[V:2.47]]`, and the app shows the real Devanagari,
   transliteration and meaning from `library.json`. A verse number Claude has not been shown in this conversation
   is dropped, so a misremembered or made-up verse never reaches the screen. The rules Acharya follows are `RULES` in `index.html`.
-- **Verse mode (anywhere else, or when Claude is unavailable):** Acharya answers with the best matching verse.
+- **Free open model on your own site:** set up the small Cloudflare Worker in `worker/` (no API key; see
+  `worker/README.md`) and put its address in `config.js`. Acharya then talks through Gemma on Workers AI.
+- **Verse mode (anywhere else, or when no model is available):** Acharya answers with the best matching verse.
 
 ## Malayalam
 On the first visit the app asks the visitor to choose English or Malayalam; the Language menu at the top changes
@@ -28,7 +30,9 @@ writes in the other one (English or Manglish typed in Malayalam mode still gets 
   (`ML_HINTS` in `index.html`), so add words there if a question finds poor verses.
 
 ## Files
-- `index.html`: the whole app (no build step, no server code)
+- `index.html`: the whole app (no build step)
+- `config.js`: the address of your Cloudflare Worker, if you set one up
+- `worker/`: the Cloudflare Worker for the free open model, with setup steps
 - `library.json`: all 701 verses: id, speaker, Devanagari, IAST transliteration, Malayalam script and an English meaning (plus a Malayalam meaning for 44 verses)
 - `verses.js`: 44 hand-picked verses used by verse mode with themes, tone and a plain "when it helps" line, plus keyword lists
 - `search-worker.js`: meaning search, run in the background so animations stay smooth
