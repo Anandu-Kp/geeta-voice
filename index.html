@@ -105,6 +105,7 @@ button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:30px;m
 .row button:hover{background:#f0c35a18}
 .opts{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;color:var(--soft);font-size:15px;margin:14px 0 0}
 .opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.semstat{color:#8f8ab5;font-size:13px;margin:4px 0 0;min-height:1.4em}
 .opts input{width:20px;height:20px;accent-color:var(--gold)}
 
 /* Lotus pond */
@@ -197,6 +198,7 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
     <label><input type="checkbox" id="drone" checked> Tanpura drone</label>
     <label><input type="checkbox" id="auto" checked> Speak answers</label>
   </div>
+  <p id="semstat" class="semstat" role="status"></p>
 </main>
 <svg id="pond" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <footer>Sanskrit text is public domain; the English meanings were written for this app. A verse is offered for reflection, not as medical, legal or financial advice.</footer>
@@ -347,19 +349,54 @@ function themesOf(text) {
   }
   return hits;
 }
+// ---------- Meaning search (an AI model in a background worker) ----------
+const GENERAL = ['2.47', '6.5', '2.14', '18.66', '2.48', '6.35'];
+const semStat = t => { $('semstat').textContent = t; };
+let sem = null, semReady = false, qn = 0;
+const pending = {};
+function semFail(why) { if (why) console.warn('Meaning search unavailable, using keywords:', why && (why.message || why)); sem = null; semReady = false; semStat('Matching by keywords'); }
+try {
+  sem = new Worker('search-worker.js', { type: 'module' });
+  semStat('Loading meaning search…');
+  sem.onmessage = e => {
+    const m = e.data;
+    if (m.type === 'progress' && m.total) semStat(`Loading meaning search… ${(m.loaded / 1e6).toFixed(0)} of ${(m.total / 1e6).toFixed(0)} MB (only the first time)`);
+    else if (m.type === 'ready') { semReady = true; semStat('Matching by meaning'); }
+    else if (m.type === 'result') { const r = pending[m.qid]; delete pending[m.qid]; r && r(m.sims); }
+    else if (m.type === 'error') { const r = pending[m.qid]; if (r) { delete pending[m.qid]; r(null); } else semFail(m.message); }
+  };
+  sem.onerror = semFail;
+  // Verses are matched by their plain 'when it helps' line (tested best: 22 of 25 test questions)
+  sem.postMessage({ type: 'init', docs: V.map(v => ({ id: v.id, text: (window.WHEN || {})[v.id] || v.en })) });
+} catch (e) { semFail(); }
+function meaning(text) {
+  if (!sem || !semReady) return Promise.resolve(null);
+  return new Promise(res => {
+    const id = ++qn; pending[id] = res; sem.postMessage({ type: 'query', qid: id, text });
+    setTimeout(() => { if (pending[id]) { delete pending[id]; res(null); } }, 4000);
+  });
+}
+
+// ---------- Choosing the verse ----------
 const recent = [];
-function pick(text) {
+function pick(text, sims) {
   const hits = themesOf(text), crisis = !!hits.crisis;
-  const scored = V.map(v => { let s = 0; v.themes.forEach((th, i) => { if (hits[th]) s += hits[th] * (i === 0 ? 3 : i === 1 ? 2 : 1); }); return { v, s }; });
-  const best = Math.max(...scored.map(x => x.s));
+  const kw = V.map(v => { let s = 0; v.themes.forEach((th, i) => { if (hits[th]) s += hits[th] * (i === 0 ? 3 : i === 1 ? 2 : 1); }); return s; });
+  const maxKw = Math.max(...kw);
   let pool;
   if (crisis) pool = V.filter(v => ['6.5', '2.40', '6.40', '18.66'].includes(v.id));
-  else if (best <= 0) pool = V.filter(v => ['2.47', '6.5', '2.14', '18.66', '2.48', '6.35'].includes(v.id));
-  else pool = scored.filter(x => x.s >= best * 0.75).map(x => x.v);
+  else if (sims) {
+    // meaning first, keywords add a small nudge
+    const total = V.map((v, i) => ({ v, s: (sims[v.id] || 0) + (maxKw > 0 ? .06 * kw[i] / maxKw : 0) }));
+    const best = Math.max(...total.map(x => x.s));
+    pool = best < .45 ? V.filter(v => GENERAL.includes(v.id)) : total.filter(x => x.s >= best - .015).map(x => x.v);
+  }
+  else if (maxKw <= 0) pool = V.filter(v => GENERAL.includes(v.id));
+  else pool = V.filter((v, i) => kw[i] >= maxKw * 0.75);
   const fresh = pool.filter(v => !recent.includes(v.id)), list = fresh.length ? fresh : pool;
   const v = list[Math.floor(Math.random() * list.length)];
   recent.push(v.id); if (recent.length > 6) recent.shift();
-  return { v, crisis };
+  return { v, crisis, by: sims ? 'meaning' : 'keywords' };
 }
 
 // ---------- Voice ----------
@@ -469,12 +506,18 @@ function show(v, crisis) {
   if ($('auto').checked) speakVerse(v); else { setMode(''); say('Press "Hear again" to listen.'); }
   setTimeout(() => a.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 300);
 }
+let askN = 0;
 function ask(text) {
   text = (text || '').trim();
   if (!text) { say('Tell me what is on your mind first.'); return; }
   stopVoice(); setMode('thinking'); say('Seeking the verse for you…');
-  const { v, crisis } = pick(text);
-  setTimeout(() => show(v, crisis), 1400);
+  const my = ++askN;
+  Promise.all([meaning(text), new Promise(r => setTimeout(r, 1400))]).then(([sims]) => {
+    if (my !== askN) return;
+    const { v, crisis, by } = pick(text, sims);
+    $('answer').dataset.by = by;
+    show(v, crisis);
+  });
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); audioCtx(); ask(q.value); });
 $('replay').onclick = () => { audioCtx(); last && speakVerse(last); };

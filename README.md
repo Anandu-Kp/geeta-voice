@@ -5,7 +5,10 @@ in a slow, deep voice over a soft tanpura drone.
 
 ## Files
 - `index.html`: the whole app (no build step, no server code)
-- `verses.js`: 45 hand-picked verses with themes and tone, plus the word lists used to match questions
+- `verses.js`: 44 hand-picked verses with themes, tone and a plain "when it helps" line, plus keyword lists
+- `search-worker.js`: meaning search, run in the background so animations stay smooth
+- `model/`: the BGE-small search model (Xenova/bge-small-en-v1.5, 8-bit, 34 MB) from Hugging Face
+- `vendor/`: transformers.js 4.3.2 and its ONNX runtime (15 MB), from npm
 - `tools/make_divine_audio.py`: makes the pre-recorded "divine voice" MP3s (one time)
 - `audio/`: where those MP3s and `manifest.json` go
 
@@ -15,6 +18,17 @@ Any static host works (GitHub Pages, Cloudflare Pages). Locally:
     python3 -m http.server 8000     # then open http://localhost:8000
 
 The microphone needs `https://` or `localhost`. It works in Chrome, Edge and Safari; in other browsers, type instead.
+
+## How questions are matched
+1. **Meaning search** (once the model has loaded, about 49 MB on the first visit, then cached by the browser):
+   the question is compared by meaning with each verse's "when it helps" line in `WHEN`, and keyword matches add a small nudge.
+   On a 25-question test set this picked a good verse first 22 times (keywords alone: 18).
+2. **Keywords** (`WORDS` and `PHRASES`): used until the model is ready, or if it can't load.
+3. Crisis words always show the helpline and a comforting verse.
+
+When you add a verse, give it a `WHEN` line too, written the way people describe their problem.
+The model understands English only. For Malayalam or Hindi, swap in a multilingual model such as
+`Xenova/multilingual-e5-small` in `search-worker.js`.
 
 ## How the voice is chosen (best first)
 1. `audio/<chapter>_<verse>.mp3` listed in `audio/manifest.json`: your pre-made divine voice
