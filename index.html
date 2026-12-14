@@ -415,7 +415,7 @@ const T = {
     nocatch: 'I did not catch that. Try again or type.', listening: 'Listening… tap the mic when done', micno: 'Microphone unavailable, please type', micblock: 'Microphone blocked, please type',
     micml: 'Malayalam speech input isn\'t available here. Please type in Malayalam.', novoice: 'This device has no Malayalam voice, so the reply is shown as text',
     pause: 'Acharya needs a short pause. Please try again in a minute.',
-    statAi: 'Conversation by Claude · verses from the app\'s library of all 701 verses', statOpen: 'Conversation by Gemma, a free open model on Cloudflare Workers AI · verses from the app\'s library of all 701 verses', quota: 'Today\'s free conversation limit is used up, so Acharya answers with a verse for now.', statVerse: 'Verse mode: Claude is not available here, so Acharya answers with a matching verse',
+    statAi: 'Conversation by Claude · verses from the app\'s library of all 701 verses', openFail: 'The free model did not answer, so Acharya replied with a verse. Reason:', statOpen: 'Conversation by Gemma, a free open model on Cloudflare Workers AI · verses from the app\'s library of all 701 verses', quota: 'Today\'s free conversation limit is used up, so Acharya answers with a verse for now.', statVerse: 'Verse mode: Claude is not available here, so Acharya answers with a matching verse',
     chips: ['I failed my exam and feel lost', 'My father passed away', 'I can\'t control my anger', 'I feel worthless', 'Worried about money', 'Who are you?'],
     crisis: '<strong>You are not alone.</strong> If you are thinking about ending your life, please talk to someone now. In India call Tele-MANAS <strong>14416</strong> (free, 24/7) or KIRAN <strong>1800-599-0019</strong>. Elsewhere, call your local emergency number.',
     leads: { comforting: 'I hear you. Let these words of Krishna sit with you for a moment:', firm: 'Listen to what Krishna tells Arjuna, for it speaks to this:', uplifting: 'There is strength in these words of Krishna:', serene: 'Krishna offers this, to quiet the heart:', other: 'Krishna says:' },
@@ -430,7 +430,7 @@ const T = {
     nocatch: 'എനിക്ക് വ്യക്തമായില്ല. ഒന്നുകൂടി പറയൂ, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ.', listening: 'കേൾക്കുന്നു… പറഞ്ഞുകഴിഞ്ഞാൽ മൈക്കിൽ തൊടൂ', micno: 'മൈക്ക് ലഭ്യമല്ല, ദയവായി ടൈപ്പ് ചെയ്യൂ', micblock: 'മൈക്ക് തടഞ്ഞിരിക്കുന്നു, ദയവായി ടൈപ്പ് ചെയ്യൂ',
     micml: 'ഇവിടെ മലയാളം ശബ്ദം തിരിച്ചറിയാൻ കഴിയില്ല. ദയവായി മലയാളത്തിൽ ടൈപ്പ് ചെയ്യൂ.', novoice: 'ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദമില്ല, അതിനാൽ മറുപടി എഴുത്തായി കാണിക്കുന്നു',
     pause: 'ആചാര്യയ്ക്ക് അല്പം വിശ്രമം വേണം. ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.',
-    statAi: 'സംഭാഷണം Claude വഴി · ശ്ലോകങ്ങൾ ആപ്പിലെ 701 ശ്ലോകങ്ങളുടെ ശേഖരത്തിൽ നിന്ന്', statOpen: 'സംഭാഷണം Gemma വഴി (Cloudflare Workers AI-യിലെ സൗജന്യ ഓപ്പൺ മോഡൽ) · ശ്ലോകങ്ങൾ ആപ്പിലെ 701 ശ്ലോകങ്ങളുടെ ശേഖരത്തിൽ നിന്ന്', quota: 'ഇന്നത്തെ സൗജന്യ സംഭാഷണ പരിധി കഴിഞ്ഞു, അതിനാൽ തൽക്കാലം ആചാര്യ ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകുന്നു.', statVerse: 'ശ്ലോക മോഡ്: ഇവിടെ Claude ലഭ്യമല്ല, അതിനാൽ ആചാര്യ യോജിച്ച ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകുന്നു',
+    statAi: 'സംഭാഷണം Claude വഴി · ശ്ലോകങ്ങൾ ആപ്പിലെ 701 ശ്ലോകങ്ങളുടെ ശേഖരത്തിൽ നിന്ന്', openFail: 'സൗജന്യ മോഡൽ മറുപടി നൽകിയില്ല, അതിനാൽ ആചാര്യ ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകി. കാരണം:', statOpen: 'സംഭാഷണം Gemma വഴി (Cloudflare Workers AI-യിലെ സൗജന്യ ഓപ്പൺ മോഡൽ) · ശ്ലോകങ്ങൾ ആപ്പിലെ 701 ശ്ലോകങ്ങളുടെ ശേഖരത്തിൽ നിന്ന്', quota: 'ഇന്നത്തെ സൗജന്യ സംഭാഷണ പരിധി കഴിഞ്ഞു, അതിനാൽ തൽക്കാലം ആചാര്യ ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകുന്നു.', statVerse: 'ശ്ലോക മോഡ്: ഇവിടെ Claude ലഭ്യമല്ല, അതിനാൽ ആചാര്യ യോജിച്ച ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകുന്നു',
     chips: ['പരീക്ഷയിൽ തോറ്റു, ആകെ വിഷമം', 'അച്ഛൻ മരിച്ചുപോയി', 'ദേഷ്യം നിയന്ത്രിക്കാൻ പറ്റുന്നില്ല', 'ഒന്നിനും കൊള്ളില്ലെന്ന് തോന്നുന്നു', 'പണത്തെക്കുറിച്ച് വല്ലാത്ത ടെൻഷൻ', 'നിങ്ങൾ ആരാണ്?'],
     crisis: '<strong>നിങ്ങൾ ഒറ്റയ്ക്കല്ല.</strong> ജീവിതം അവസാനിപ്പിക്കണമെന്ന് തോന്നുന്നുണ്ടെങ്കിൽ, ദയവായി ഇപ്പോൾ തന്നെ ആരോടെങ്കിലും സംസാരിക്കൂ. Tele-MANAS <strong>14416</strong> (സൗജന്യം, 24 മണിക്കൂറും, മലയാളത്തിലും സംസാരിക്കാം), കേരളത്തിൽ ദിശ <strong>1056</strong>, അല്ലെങ്കിൽ KIRAN <strong>1800-599-0019</strong> വിളിക്കൂ.',
     leads: { comforting: 'ഞാൻ കേൾക്കുന്നുണ്ട്. കൃഷ്ണന്റെ ഈ വാക്കുകൾ ഒരു നിമിഷം മനസ്സിൽ വെക്കൂ:', firm: 'ഇതിനെക്കുറിച്ച് കൃഷ്ണൻ അർജുനനോട് പറയുന്നത് കേൾക്കൂ:', uplifting: 'കൃഷ്ണന്റെ ഈ വാക്കുകളിൽ ഒരു ശക്തിയുണ്ട്:', serene: 'മനസ്സ് ശാന്തമാക്കാൻ കൃഷ്ണൻ പറയുന്നു:', other: 'കൃഷ്ണൻ പറയുന്നു:' },
@@ -537,7 +537,7 @@ Honesty and care:
 - If someone mentions wanting to die, self-harm or being in danger: respond with deep care, urge them to call Tele-MANAS 14416 (India, free, 24/7, also in Malayalam), DISHA 1056 in Kerala, or their local emergency number now, and stay with them in the conversation.
 - If the topic has nothing to do with life, feelings or meaning, answer briefly and kindly invite them to share what is on their mind.`;
 
-let sample = null, mode = 'verse', provider = 'claude';   // mode 'ai' when a model is available; provider 'claude' or 'open'
+let sample = null, mode = 'verse', provider = 'claude', openError = '';   // mode 'ai' when a model is available; provider 'claude' or 'open'
 // The open model has no tools: it chooses only from the candidate verses the app gives it.
 const RULES_OPEN = RULES.replace(/- The app holds all 701 verses[^\n]*\n- You may only show a verse[^\n]*/,
   '- Each turn the app gives you some CANDIDATE VERSES chosen from all 701 verses of the Gita. You may only show a verse from that list or one already shown in this conversation. Never cite a verse number from memory. If none fits well, do not use a verse this time.');
@@ -545,10 +545,11 @@ const RULES_OPEN = RULES.replace(/- The app holds all 701 verses[^\n]*\n- You ma
 async function workerSample(msgs, opts) {
   let r;
   try { r = await fetch(window.GITA_AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: msgs }), signal: opts.signal }); }
-  catch (e) { throw { code: opts.signal && opts.signal.aborted ? 'aborted' : 'upstream_error' }; }
-  const data = await r.json().catch(() => ({}));
+  catch (e) { throw { code: opts.signal && opts.signal.aborted ? 'aborted' : 'upstream_error', message: 'could not reach the Worker (network, or the Worker sent no CORS header: is worker.js deployed?)' }; }
+  const raw = await r.text().catch(() => '');
+  let data = {}; try { data = JSON.parse(raw); } catch (e) {}
   if (r.status === 429) throw { code: data.error === 'quota' ? 'quota' : 'rate_limited' };
-  if (!r.ok || !data.text) throw { code: 'upstream_error', message: data.error };
+  if (!r.ok || !data.text) throw { code: 'upstream_error', message: data.error || `HTTP ${r.status}: ${raw.slice(0, 120) || 'empty answer'}` };
   if (opts.onText) opts.onText({ text: data.text, delta: data.text });
   return { text: data.text, truncated: false };
 }
@@ -776,6 +777,7 @@ async function send(text) {
       if (e && e.code === 'not_granted') { mode = 'verse'; sample = null; updateStat(); }
       else if (e && e.code === 'rate_limited') { el.querySelector('.txt').textContent = tr('pause'); setMode(''); busy = null; return; }
       else if (e && e.code === 'quota') say(tr('quota'));   // free allowance used up: answer with a verse this turn
+      else if (provider === 'open') { console.warn('Worker error:', e); openError = (e && e.message) || 'unknown error'; }
       reply = '';
     }
   }
@@ -789,6 +791,7 @@ async function send(text) {
     if (busy !== ctl) return;
   }
   busy = null;
+  if (openError) { $('semstat').textContent = tr('openFail') + ' ' + openError; openError = ''; } else updateStat();
   history.push({ role: 'assistant', content: reply });
   const parts = parse(reply, true, allowed);
   parts.forEach(p => { if (p.t === 'v') seenVerses.add(p.id); });
