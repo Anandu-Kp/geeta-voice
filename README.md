@@ -5,14 +5,17 @@ Speak or type; replies are read aloud in a slow, deep voice over a soft tanpura 
 
 ## Two modes
 - **Conversation (on claude.ai):** Claude plays Acharya through the page's built-in "ask Claude" feature,
-  so there is no API key and no cost to the owner. Claude may use only verses from the library: it writes a
-  marker such as `[[V:2.47]]` and the app shows the real Sanskrit and meaning from `verses.js`. Unknown verse
-  numbers are dropped, so a made-up verse never reaches the screen. The rules Acharya follows are `RULES` in `index.html`.
+  so there is no API key and no cost to the owner. Each turn the app searches all 701 verses in `library.json`
+  and hands Claude a short list of candidates; Claude can also call two page tools, `search_verses` and
+  `get_verses`. To show a verse it writes a marker such as `[[V:2.47]]`, and the app shows the real Devanagari,
+  transliteration and meaning from `library.json`. A verse number Claude has not been shown in this conversation
+  is dropped, so a misremembered or made-up verse never reaches the screen. The rules Acharya follows are `RULES` in `index.html`.
 - **Verse mode (anywhere else, or when Claude is unavailable):** Acharya answers with the best matching verse.
 
 ## Files
 - `index.html`: the whole app (no build step, no server code)
-- `verses.js`: 44 hand-picked verses with themes, tone and a plain "when it helps" line, plus keyword lists
+- `library.json`: all 701 verses: id, speaker, Devanagari, IAST transliteration and an English meaning
+- `verses.js`: 44 hand-picked verses used by verse mode with themes, tone and a plain "when it helps" line, plus keyword lists
 - `search-worker.js`: meaning search, run in the background so animations stay smooth
 - `model/`: the BGE-small search model (Xenova/bge-small-en-v1.5, 8-bit, 34 MB) from Hugging Face
 - `vendor/`: transformers.js 4.3.2 and its ONNX runtime (15 MB), from npm
@@ -60,10 +63,15 @@ The model understands English only. For Malayalam or Hindi, swap in a multilingu
 
 ffmpeg must be installed. Upload the `audio/` folder along with the site.
 
-## Add more verses
-Add entries to `VERSES` in `verses.js` (`id`, `sa`, `en`, `themes`, `tone`). Use your own English wording or a
-public-domain translation, because many modern translations are copyrighted. Add new everyday words to `WORDS`
-so people's questions find them.
+## The verse library
+`library.json` is built by `python3 tools/build_library.py` (needs `pip install indic_transliteration`) from:
+- `source/verse.json`: the Sanskrit text from github.com/gita/gita, released under the Unlicense (public domain).
+  Only the Devanagari is used; the script fixes a few typing glitches and makes the IAST transliteration itself.
+- `tools/meanings/chNN.json`: plain-English meanings written for this project (not copied from any
+  translation, since many modern translations are copyrighted). Edit these to improve a meaning, then rebuild.
+
+To make a verse available to verse mode as well, add it to `VERSES` in `verses.js` (`id`, `sa`, `en`, `themes`,
+`tone`) with a "when it helps" line in `WHEN`, and add new everyday words to `WORDS`.
 
 ## Safety
 If someone mentions ending their life, the app shows Indian helpline numbers (Tele-MANAS 14416, KIRAN 1800-599-0019)

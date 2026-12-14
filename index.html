@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the Gita</title>
-<meta name="claude:search" content="A voice chat with Acharya, an AI guide who listens to your problems like a kind pandit and weaves in verses from the Bhagavad Gita. Speak or type; the guide replies in conversation, shows each verse as a gold card with Sanskrit and meaning, and reads it aloud over a tanpura drone. Styled like a Pichwai temple painting at night with a glowing Om halo, marigold garland, diyas and a lotus pond. Also called a Gita chatbot, spiritual guide or verse oracle.">
+<meta name="claude:search" content="A voice chat with Acharya, an AI guide who listens to your problems like a kind pandit and weaves in verses from the Bhagavad Gita, searching all 701 verses. Speak or type; the guide replies in conversation, shows each verse as a gold card with the Devanagari Sanskrit, transliteration and English meaning, and reads it aloud over a tanpura drone. Styled like a Pichwai temple painting at night with a glowing Om halo, marigold garland, diyas and a lotus pond. Also called a Gita chatbot, spiritual guide or verse oracle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +83,10 @@ h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit",serif;margin:
 .ref{font:400 18px "Tiro Devanagari Sanskrit",serif;color:var(--gold);margin:0}
 .sa{font:italic 16px/1.7 "Tiro Devanagari Sanskrit",Georgia,serif;color:var(--pink);margin:6px 0 10px}
 .sa span{display:block}
+.dev{font:400 19px/1.75 "Tiro Devanagari Sanskrit",serif;color:#ffe9b0;margin:8px 0 2px}
+.dev span,.ia span{display:block}
+.ia{font:italic 14px/1.6 "Tiro Devanagari Sanskrit",Georgia,serif;color:var(--pink);opacity:.85;margin:4px 0 10px}
+.who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:2px 0 0}
 .en{font:400 18px/1.55 "Tiro Devanagari Sanskrit",Georgia,serif;margin:0;color:#fff3d0}
 .speaking-now .body{box-shadow:0 0 34px #f0c35a40;border-color:#f0c35aaa}
 
@@ -371,6 +375,40 @@ function pick(text, sims) {
   return v;
 }
 
+// ---------- Full library (all 701 verses) ----------
+let LIB = {}, LIBA = [], libReady = null;
+const STOP = new Set('a an the and or but of to in on at for with by from is are was were be been am i im me my mine you your it its this that these those as so if do does did have has had what why how when who which there their they them we our he she his her will would can could should just very really too also about into than then get got want feel feeling like dont cant one ive thing things'.split(' '));
+const SYN = { died: 'death grieve', die: 'death', dead: 'death grieve', death: 'death grieve body', passed: 'death grieve', lost: 'grieve sorrow', loss: 'grieve sorrow', sad: 'sorrow grieve', cry: 'sorrow grieve', depressed: 'sorrow despair', hopeless: 'despair faith', angry: 'anger', rage: 'anger', afraid: 'fear', scared: 'fear', anxious: 'fear worry restless', anxiety: 'fear restless mind', worry: 'fear restless mind', stress: 'restless mind peace', overthink: 'mind restless', exam: 'work fruit result', failed: 'failure success', fail: 'failure success', job: 'work duty', career: 'work duty nature', money: 'wealth greed', rich: 'wealth', jealous: 'envy', lonely: 'friend alone', alone: 'friend', lazy: 'action inaction', procrastinate: 'action laziness', purpose: 'duty nature', confused: 'confusion doubt', doubt: 'doubt faith', guilt: 'wrong sin', guilty: 'wrong sin', ashamed: 'wrong', addicted: 'desire senses craving', addiction: 'desire senses craving', phone: 'senses desire', love: 'love devotion attachment dear', nobody: 'alone friend dear', unloved: 'dear friend love', worthless: 'worth self lift', breakup: 'attachment sorrow', pray: 'devotion worship', god: 'divine devotion', meditate: 'meditation mind yoga', sleep: 'sleep moderate', food: 'food eating', ego: 'ego pride', proud: 'pride', insult: 'honour dishonour', criticism: 'praise blame', revenge: 'anger hatred', hate: 'hatred', peace: 'peace calm', happy: 'happiness joy', happiness: 'happiness joy' };
+const stem = w => w.length > 4 ? w.replace(/(ings?|edly|ed|ly|ness|ment|es|s)$/, '') : w;
+const toks = t => (String(t).toLowerCase().replace(/[’']/g, '').match(/[a-z]+/g) || []).filter(w => !STOP.has(w));
+let IDX = null;
+function buildIndex() {
+  const docs = LIBA.map(v => { const tf = {}; const ws = toks(v.en + ' ' + (WHEN[v.id] || '') + ' ' + ((BYID[v.id] && BYID[v.id].themes || []).join(' '))).map(stem); ws.forEach(w => tf[w] = (tf[w] || 0) + 1); return { v, tf, len: ws.length }; });
+  const df = {}; docs.forEach(d => Object.keys(d.tf).forEach(w => df[w] = (df[w] || 0) + 1));
+  IDX = { docs, df, avg: docs.reduce((a, d) => a + d.len, 0) / docs.length, N: docs.length };
+}
+// BM25 over the meanings, with a lean towards Krishna's teaching and away from the battlefield scenes of chapter 1.
+function searchLib(query, k = 8) {
+  if (!IDX) return [];
+  let ws = toks(query); ws = ws.concat(...ws.map(w => (SYN[w] || SYN[stem(w)] || '').split(' ').filter(Boolean)));
+  const qs = [...new Set(ws.map(stem))];
+  const out = [];
+  for (const d of IDX.docs) {
+    let s = 0;
+    for (const w of qs) { const f = d.tf[w]; if (!f) continue; const idf = Math.log(1 + (IDX.N - IDX.df[w] + .5) / (IDX.df[w] + .5)); s += idf * f * 2.2 / (f + 1.2 * (.25 + .75 * d.len / IDX.avg)); }
+    if (!s) continue;
+    if (d.v.sp !== 'Krishna') s *= .55; if (d.v.c === 1) s *= .5; if (BYID[d.v.id]) s *= 1.15;
+    out.push({ v: d.v, s });
+  }
+  return out.sort((a, b) => b.s - a.s).slice(0, k).map(x => x.v);
+}
+libReady = fetch('library.json').then(r => r.ok ? r.json() : []).then(a => {
+  LIBA = a || []; LIB = Object.fromEntries(LIBA.map(v => [v.id, v])); buildIndex();
+}).catch(() => {});
+window.gitaSearch = (q, k) => searchLib(q, k).map(v => v.id);   // handy for testing in the console
+const verseOf = id => LIB[id] || (BYID[id] && { id, sp: 'Krishna', dev: '', iast: BYID[id].sa, en: BYID[id].en });
+const brief = v => ({ id: v.id, speaker: v.sp || 'Krishna', meaning: v.en });
+
 // ---------- Acharya (Claude) ----------
 const RULES = `You are Acharya, a warm, humble guide who draws on the Bhagavad Gita. You speak like a kind, patient pandit sitting with someone who has come to talk: gentle, unhurried, simple words, never preachy.
 
@@ -383,8 +421,11 @@ How to talk:
 - Plain text only: no markdown, no lists, no emoji, no headings.
 
 Verses, strictly:
-- You may use ONLY verses from the VERSE LIBRARY below. To show one, write its marker alone on its own line, exactly like this: [[V:2.47]]
-- The app displays the Sanskrit and meaning in a card. Never write Sanskrit or the verse text yourself, and never invent, paraphrase as a quote, or attribute anything to the Gita that is not in the library meanings.
+- The app holds all 701 verses of the Gita. Each turn it gives you some CANDIDATE VERSES that may fit. If none fits well, call the search_verses tool with a short query in English (for example "grief over death of a loved one" or "controlling the restless mind"); call it again with other words if needed. Use get_verses to read verses you already know the number of.
+- You may only show a verse whose meaning you have seen in the candidates or in a tool result in this conversation. Never cite a verse number from memory.
+- To show a verse, write its marker alone on its own line, exactly like this: [[V:2.47]]
+- The app displays the Sanskrit and meaning in a card. Never write Sanskrit or the verse text yourself, and never invent, paraphrase as a quote, or attribute anything to the Gita that the meanings do not say.
+- Prefer Krishna's teachings. Verses spoken by Arjuna, Sanjaya or Dhritarashtra describe the story; use them only when the story itself helps (for example, Arjuna's own despair in chapter 1 and 2.7).
 - You may refer to it naturally, for example "Krishna tells Arjuna..." followed by the marker.
 
 Honesty and care:
@@ -392,13 +433,12 @@ Honesty and care:
 - Do not give medical, legal or financial instructions; for serious or ongoing struggles, gently encourage talking to trusted people or a professional.
 - If someone mentions wanting to die, self-harm or being in danger: respond with deep care, urge them to call Tele-MANAS 14416 (India, free, 24/7) or their local emergency number now, and stay with them in the conversation.
 - If the topic has nothing to do with life, feelings or meaning, answer briefly and kindly invite them to share what is on their mind.`;
-const LIBRARY = V.map(v => `${v.id} | helps ${WHEN[v.id] || ''} | meaning: ${v.en}`).join('\n');
 const GREETING = 'Namaste. I am Acharya, an AI guide who draws on the wisdom of the Bhagavad Gita. Sit with me for a while. What is on your heart today?';
 
 let sample = null, mode = 'verse';   // 'ai' when Claude is available
 let history = [];                     // {role, content}
 const hasClaude = !!(window.claude && window.claude.use);
-const updateStat = () => { $('semstat').textContent = mode === 'ai' ? 'Conversation by Claude · verses only from the app\'s checked library' : 'Verse mode: Claude is not available here, so Acharya answers with a matching verse'; };
+const updateStat = () => { $('semstat').textContent = mode === 'ai' ? 'Conversation by Claude · verses from the app\'s library of all 701 verses' : 'Verse mode: Claude is not available here, so Acharya answers with a matching verse'; };
 updateStat();
 
 // ---------- Rendering ----------
@@ -414,20 +454,21 @@ function addGuide() {
 }
 function verseCard(v) {
   const c = document.createElement('div'); c.className = 'vcard';
-  c.innerHTML = '<svg class="medal" viewBox="0 0 60 60" aria-hidden="true"><use href="#lotusMark"/></svg><p class="ref"></p><p class="sa"></p><p class="en"></p>';
+  c.innerHTML = '<svg class="medal" viewBox="0 0 60 60" aria-hidden="true"><use href="#lotusMark"/></svg><p class="ref"></p><p class="who"></p><p class="dev" lang="sa"></p><p class="ia"></p><p class="en"></p>';
   c.querySelector('.ref').textContent = 'Bhagavad Gita ' + v.id.replace('.', ' · ');
-  const sa = c.querySelector('.sa');
-  v.sa.split(' / ').forEach(line => { const s = document.createElement('span'); s.textContent = line; sa.append(s); });
+  c.querySelector('.who').textContent = (v.sp || 'Krishna') + ' speaks';
+  const lines = (el, text) => { if (!text) { el.remove(); return; } text.split(' / ').forEach(line => { const s = document.createElement('span'); s.textContent = line; el.append(s); }); };
+  lines(c.querySelector('.dev'), v.dev); lines(c.querySelector('.ia'), v.iast);
   c.querySelector('.en').textContent = v.en;
   return c;
 }
 // Split a reply into text paragraphs and verse ids; unknown ids are dropped.
-function parse(text, final) {
+function parse(text, final, allowed) {
   if (!final) { const k = text.lastIndexOf('[['); if (k >= 0 && text.indexOf(']]', k) < 0) text = text.slice(0, k); }
   const out = []; let last = 0, m;
   MARK.lastIndex = 0;
   const pushText = t => t.split(/\n+/).map(s => s.trim()).filter(Boolean).forEach(s => out.push({ t: 'p', s }));
-  while ((m = MARK.exec(text))) { pushText(text.slice(last, m.index)); if (BYID[m[1]]) out.push({ t: 'v', id: m[1] }); last = m.index + m[0].length; }
+  while ((m = MARK.exec(text))) { pushText(text.slice(last, m.index)); if ((allowed ? allowed.has(m[1]) : BYID[m[1]]) && verseOf(m[1])) out.push({ t: 'v', id: m[1] }); last = m.index + m[0].length; }
   pushText(text.slice(last).replace(/\[\[[^\]]*$/, ''));
   return out;
 }
@@ -441,7 +482,7 @@ function render(el, parts) {
   let newVerse = false;
   for (const p of parts) {
     if (p.t === 'p') { const e = document.createElement('p'); e.textContent = p.s; box.append(e); }
-    else { let c = cards[p.id]; if (!c) { c = verseCard(BYID[p.id]); c.dataset.id = p.id; if (!seen.includes(p.id)) { seen.push(p.id); newVerse = true; } } box.append(c); }
+    else { let c = cards[p.id]; if (!c) { c = verseCard(verseOf(p.id)); c.dataset.id = p.id; if (!seen.includes(p.id)) { seen.push(p.id); newVerse = true; } } box.append(c); }
   }
   shown.set(el, seen);
   if (newVerse) shower(36);
@@ -514,7 +555,7 @@ async function speak(el, parts) {
   const lines = [];
   for (const p of parts) {
     if (p.t === 'p') lines.push({ text: p.s, rate: .9 });
-    else { const v = BYID[p.id]; lines.push({ text: intro(v), rate: .78 }, { text: v.en, rate: .8 }); }
+    else { const v = verseOf(p.id); lines.push({ text: intro(v), rate: .78 }, { text: v.en, rate: .8 }); }
   }
   if (!lines.length) return;
   speakingEl = el; el.classList.add('speaking-now');
@@ -544,7 +585,7 @@ function wireListen(el, parts) {
 }
 
 // ---------- Conversation ----------
-let busy = null, started = false;
+let busy = null, started = false, seenVerses = new Set();
 function crisisNote() {
   const d = document.createElement('div'); d.id = 'help'; d.setAttribute('role', 'alert');
   d.innerHTML = '<strong>You are not alone.</strong> If you are thinking about ending your life, please talk to someone now. In India call Tele-MANAS <strong>14416</strong> (free, 24/7) or KIRAN <strong>1800-599-0019</strong>. Elsewhere, call your local emergency number.';
@@ -565,12 +606,30 @@ async function send(text) {
   const el = addGuide();
   const ctl = new AbortController(); busy = ctl;
   let reply = '';
+  const allowed = new Set(seenVerses);   // only verses whose meaning Claude has been shown
   if (mode === 'ai' && sample) {
     try {
+      await libReady;
       const msgs = history.slice(-16).map(m => ({ ...m }));
       while (msgs.length && msgs[0].role !== 'user') msgs.shift();
-      msgs[0] = { role: 'user', content: `${RULES}\n\nVERSE LIBRARY (id | when it helps | meaning):\n${LIBRARY}\n\n---\nThe seeker says:\n${msgs[0].content}` };
-      const res = await sample(msgs, { signal: ctl.signal, cache: false, modelTier: 'default', onText: ({ text: t }) => { if (busy === ctl) { setMode(''); render(el, parse(t, false)); } } });
+      // Candidate verses: curated matches for the themes heard, then a search of the whole library.
+      const recentUser = history.filter(m => m.role === 'user').slice(-3).map(m => m.content).join(' ');
+      const cand = [], add = v => { if (v && !cand.find(x => x.id === v.id)) cand.push(v); };
+      const hits = themesOf(text);
+      V.map(v => ({ v, s: v.themes.reduce((a, th, i) => a + (hits[th] ? hits[th] * (3 - Math.min(i, 2)) : 0), 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5).forEach(x => add(verseOf(x.v.id)));
+      searchLib(text, 8).forEach(add); searchLib(recentUser, 5).forEach(add);
+      cand.slice(0, 14).forEach(v => allowed.add(v.id));
+      const candText = cand.slice(0, 14).map(v => `${v.id} | ${v.sp || 'Krishna'} | ${v.en}`).join('\n') || '(none matched; use search_verses)';
+      msgs[0] = { role: 'user', content: `${RULES}\n\n---\nThe seeker says:\n${msgs[0].content}` };
+      const lastU = msgs[msgs.length - 1];
+      lastU.content += `\n\n[Note from the app, not from the seeker. CANDIDATE VERSES for this reply (id | speaker | meaning):\n${candText}]`;
+      const tools = [
+        { name: 'search_verses', description: 'Search all 701 Bhagavad Gita verses by meaning words. Returns up to 8 verses with id, speaker and an English meaning.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Plain English words for the situation or teaching, e.g. "fear of death", "doing duty without attachment"' } }, required: ['query'] },
+          execute: ({ query }) => { const r = searchLib(query || '', 8); r.forEach(v => allowed.add(v.id)); return r.length ? r.map(brief) : 'No verses matched. Try other, simpler words.'; } },
+        { name: 'get_verses', description: 'Read specific verses by id (chapter.verse, e.g. "2.47"). Up to 6 ids.', inputSchema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'string' } } }, required: ['ids'] },
+          execute: ({ ids }) => { const r = (ids || []).slice(0, 6).map(i => LIB[String(i).trim()]).filter(Boolean); r.forEach(v => allowed.add(v.id)); return r.length ? r.map(brief) : 'No such verse ids. Ids look like 2.47 (chapter 1-18).'; } }
+      ];
+      const res = await sample(msgs, { signal: ctl.signal, cache: false, modelTier: 'default', tools: IDX ? tools : undefined, onText: ({ text: t }) => { if (busy === ctl) { setMode(''); render(el, parse(t, false, allowed)); } } });
       reply = (res && res.text || '').trim();
     } catch (e) {
       if (ctl.signal.aborted) return;
@@ -584,13 +643,14 @@ async function send(text) {
     // Verse mode: answer with the best matching verse from the library
     const v = pick(text, await meaning(text));
     const lead = { comforting: 'I hear you. Let these words of Krishna sit with you for a moment:', firm: 'Listen to what Krishna tells Arjuna, for it speaks to this:', uplifting: 'There is strength in these words of Krishna:', serene: 'Krishna offers this, to quiet the heart:' }[v.tone] || 'Krishna says:';
-    reply = `${lead}\n[[V:${v.id}]]`;
+    reply = `${lead}\n[[V:${v.id}]]`; allowed.add(v.id);
     await new Promise(r => setTimeout(r, 900));
     if (busy !== ctl) return;
   }
   busy = null;
   history.push({ role: 'assistant', content: reply });
-  const parts = parse(reply, true);
+  const parts = parse(reply, true, allowed);
+  parts.forEach(p => { if (p.t === 'v') seenVerses.add(p.id); });
   render(el, parts); wireListen(el, parts); setMode(''); say('Listening for you');
   if ($('auto').checked) speak(el, parts);
 }
@@ -603,7 +663,7 @@ greet();
 
 $('f').addEventListener('submit', e => { e.preventDefault(); audioCtx(); send(q.value); });
 $('drone').onchange = e => { if (!e.target.checked) droneTo(0, .5); };
-$('reset').onclick = () => { if (busy) busy.abort(); busy = null; stopVoice(); history = []; chat.textContent = ''; started = false; $('main').classList.remove('chatting'); greet(); say('Namaste'); };
+$('reset').onclick = () => { if (busy) busy.abort(); busy = null; stopVoice(); history = []; seenVerses = new Set(); chat.textContent = ''; started = false; $('main').classList.remove('chatting'); greet(); say('Namaste'); };
 const SAMPLES = ['I failed my exam and feel lost', 'My father passed away', 'I can\'t control my anger', 'I feel worthless', 'Worried about money', 'Who are you?'];
 $('chips').innerHTML = SAMPLES.map(s => `<button type="button">${s}</button>`).join('');
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; audioCtx(); send(b.textContent); });
