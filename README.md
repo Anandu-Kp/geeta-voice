@@ -1,7 +1,14 @@
 # Ask the Gita: voice app
 
-Speak or type a problem. The app answers with a Bhagavad Gita verse (Sanskrit and meaning) and reads it aloud
-in a slow, deep voice over a soft tanpura drone.
+Talk with **Acharya**, an AI guide who listens like a kind pandit and weaves in Bhagavad Gita verses.
+Speak or type; replies are read aloud in a slow, deep voice over a soft tanpura drone.
+
+## Two modes
+- **Conversation (on claude.ai):** Claude plays Acharya through the page's built-in "ask Claude" feature,
+  so there is no API key and no cost to the owner. Claude may use only verses from the library: it writes a
+  marker such as `[[V:2.47]]` and the app shows the real Sanskrit and meaning from `verses.js`. Unknown verse
+  numbers are dropped, so a made-up verse never reaches the screen. The rules Acharya follows are `RULES` in `index.html`.
+- **Verse mode (anywhere else, or when Claude is unavailable):** Acharya answers with the best matching verse.
 
 ## Files
 - `index.html`: the whole app (no build step, no server code)
