@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Gita</title>
+<meta name="claude:search" content="A voice app that answers your questions and problems with a verse from the Bhagavad Gita. Speak or type what troubles you; a glowing Om inside a temple halo of flames and lotus petals listens, then the Sanskrit verse and its meaning appear and are read aloud over a tanpura drone. Styled like a Pichwai temple painting at night: indigo, gold leaf, pink lotuses, marigold garland, lit diyas and a lotus pond. Also called a Gita oracle or spiritual voice assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0b0c2e;--deep:#05061a;--ink:#f6eedb;--soft:#c9c3e0;--gold:#f0c35a;--gold2:#ffe39a;--pink:#f48fb1;--marigold:#f59e0b;--teal:#2bb3a3;--line:#3a3570}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+  background:radial-gradient(90% 620px at 50% 300px,#2a2266 0%,#16154a 45%,transparent 75%) no-repeat,linear-gradient(var(--night),var(--deep) 1400px)}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#toran{display:block;width:100%;height:78px;position:relative;z-index:2}
+main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit",serif;margin:0 0 6px;
+  background:linear-gradient(100deg,#c8902a 0%,var(--gold2) 30%,#fff6d6 45%,var(--gold) 60%,#c8902a 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sub{color:var(--soft);margin:0;max-width:32em;text-wrap:balance}
+
+/* Prabhavali */
+#halo{width:min(86vw,420px);aspect-ratio:1;margin:4px 0 0;position:relative}
+#halo svg{width:100%;height:100%;overflow:visible}
+.rays,.flames,.petals1,.petals2,.beads,.core,.chakra{transform-box:view-box;transform-origin:200px 200px}
+.rays{animation:spin 160s linear infinite;opacity:.55;transition:opacity 1.5s}
+.flames{animation:spin 240s linear infinite reverse}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
+.petals1{animation:spin 90s linear infinite}
+.petals2{animation:spin 120s linear infinite reverse}
+.beads{animation:spin 200s linear infinite}
+.core{animation:breathe 10s ease-in-out infinite}
+.om{transition:fill 1.2s}
+.chakra{opacity:0;transition:opacity .6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{0%,100%{transform:scaleY(1);opacity:.95}35%{transform:scaleY(1.12) scaleX(.94);opacity:1}70%{transform:scaleY(.93);opacity:.85}}
+/* inhale 4s, exhale 6s */
+@keyframes breathe{0%{transform:scale(.94);opacity:.75;animation-timing-function:ease-in-out}40%{transform:scale(1.05);opacity:1;animation-timing-function:ease-in-out}100%{transform:scale(.94);opacity:.75}}
+.listening .core{animation-duration:2.4s}
+.listening .om{fill:#ffd3e2}
+.listening .rays{opacity:.35}
+.thinking .chakra{opacity:1;animation:spin 1.6s linear infinite}
+.thinking .petals1{animation-duration:8s}
+.speaking .rays{opacity:1;animation-duration:40s}
+.speaking .core{animation-duration:4s}
+.speaking .flame{animation-duration:1.3s}
+.speaking .om{fill:#fff4c9}
+.wave{opacity:0;transform-box:view-box;transform-origin:200px 200px}
+.speaking .wave{animation:wave 3.6s ease-out infinite}
+.speaking .wave.w2{animation-delay:1.2s}.speaking .wave.w3{animation-delay:2.4s}
+@keyframes wave{0%{transform:scale(.45);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+
+/* Mic between diyas */
+.altar{display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,6vw,44px);margin:-18px 0 4px}
+.diya{width:54px;height:66px}
+.diya .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite}
+.diya:last-child .fl{animation-delay:-.8s}
+.diya .gl{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+#mic{width:78px;height:78px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;padding:0;color:#3b1d00;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 45%,#b77a1b);box-shadow:0 0 0 6px #f0c35a22,0 0 34px #f0c35a66}
+#mic svg{width:30px;height:30px}
+#mic[hidden]{display:none}
+#mic.on{background:radial-gradient(circle at 35% 30%,#ffe1ec,var(--pink) 50%,#b1456c);animation:ripple 1.6s ease-out infinite}
+@keyframes ripple{0%{box-shadow:0 0 0 0 #f48fb199,0 0 34px #f48fb166}100%{box-shadow:0 0 0 26px #f48fb100,0 0 34px #f48fb166}}
+#status{min-height:1.6em;color:var(--soft);font-size:15px;margin:10px 0 10px}
+
+form{display:flex;gap:10px;width:100%;max-width:620px;margin:0 0 10px}
+#q{flex:1;font:inherit;font-size:17px;padding:14px 20px;border-radius:30px;border:1.5px solid #f0c35a55;background:#12123bcc;color:var(--ink);backdrop-filter:blur(6px)}
+#q::placeholder{color:#9d97c2}
+#q:focus{border-color:var(--gold);box-shadow:0 0 22px #f0c35a33;outline:0}
+button:focus-visible,#q:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:30px;min-height:48px;padding:0 22px}
+#ask{background:linear-gradient(var(--gold2),var(--gold) 60%,#c98d24);color:#3b1d00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 26px;max-width:640px}
+.chips button{background:#ffffff08;border:1px solid var(--line);color:var(--soft);font-weight:400;font-size:15px;min-height:44px;padding:0 15px;transition:border-color .4s,color .4s,background .4s}
+.chips button:hover{border-color:var(--gold);color:var(--ink);background:#f0c35a14}
+
+/* Help */
+#help{width:100%;background:#3b1030;border:1.5px solid var(--pink);border-radius:16px;padding:14px 18px;margin:0 0 20px;text-align:left;font-size:16px}
+#help[hidden]{display:none}
+
+/* Answer: a gold-framed leaf */
+#answer{width:100%;position:relative;margin:18px 0 8px;padding:42px clamp(18px,5vw,44px) 28px;border-radius:22px;
+  background:linear-gradient(#1b1850f0,#10103af0);border:1.5px solid #f0c35a99;box-shadow:inset 0 0 0 6px #10103a,inset 0 0 0 7px #f0c35a44,0 0 60px #f0c35a22}
+#answer[hidden]{display:none}
+#answer.show{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.medal{position:absolute;left:50%;top:-30px;width:60px;height:60px;transform:translateX(-50%)}
+.ref{font:400 21px "Tiro Devanagari Sanskrit",serif;color:var(--gold);margin:0;letter-spacing:.02em}
+.sa{font:italic 19px/1.75 "Tiro Devanagari Sanskrit",Georgia,serif;color:var(--pink);margin:12px 0 16px}
+.sa span{display:block}
+.orn{display:block;width:140px;height:14px;margin:0 auto 14px}
+.en{font:400 clamp(20px,3.6vw,24px)/1.55 "Tiro Devanagari Sanskrit",Georgia,serif;margin:0 auto 22px;max-width:30em}
+.en i{font-style:normal;display:inline-block;opacity:0;transform:translateY(8px);filter:blur(4px);animation:word .9s ease-out forwards}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+.en{transition:color 2s,text-shadow 2s}
+.speaking-text .en{color:#fff3d0;text-shadow:0 0 18px #f0c35a66;animation:textglow 5s ease-in-out infinite}
+@keyframes textglow{50%{text-shadow:0 0 28px #f0c35aaa}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.row button{background:transparent;border:1.5px solid #f0c35aaa;color:var(--gold)}
+.row button:hover{background:#f0c35a18}
+.opts{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;color:var(--soft);font-size:15px;margin:14px 0 0}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--gold)}
+
+/* Lotus pond */
+#pond{display:block;width:100%;height:170px;margin-top:10px;position:relative;z-index:1}
+.bob{animation:bob 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(3px) rotate(1.2deg)}}
+.rip{transform-box:fill-box;transform-origin:center;animation:rip 6s ease-out infinite;opacity:0}
+@keyframes rip{0%{transform:scale(.3);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13px;text-align:center;padding:4px 18px 22px;margin-top:-2px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.en i{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="toran" aria-hidden="true"></svg>
+<main>
+  <h1>Ask the Gita</h1>
+  <p class="sub">Speak or type what troubles you. The answer comes only from the Bhagavad Gita.</p>
+
+  <div id="halo" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="aura"><stop offset="0" stop-color="#ffd77a" stop-opacity=".55"/><stop offset=".45" stop-color="#f0a83a" stop-opacity=".18"/><stop offset="1" stop-color="#f0a83a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="disc"><stop offset="0" stop-color="#3a2f86"/><stop offset=".7" stop-color="#1c1a5a"/><stop offset="1" stop-color="#121244"/></radialGradient>
+        <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2561f"/><stop offset=".45" stop-color="#f6a623"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e4"/><stop offset="1" stop-color="#e05a8a"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#f0c35a"/><stop offset="1" stop-color="#b9821f"/></linearGradient>
+        <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="200" cy="200" r="200" fill="url(#aura)"/>
+      <g class="rays" id="rays"></g>
+      <g class="flames" id="flames"></g>
+      <g class="beads" id="beads"></g>
+      <circle cx="200" cy="200" r="146" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+      <circle cx="200" cy="200" r="138" fill="none" stroke="#f0c35a" stroke-opacity=".35" stroke-width="1"/>
+      <g class="petals2" id="petals2"></g>
+      <g class="petals1" id="petals1"></g>
+      <circle class="wave" cx="200" cy="200" r="150" fill="none" stroke="#ffe39a" stroke-width="2"/>
+      <circle class="wave w2" cx="200" cy="200" r="150" fill="none" stroke="#f48fb1" stroke-width="2"/>
+      <circle class="wave w3" cx="200" cy="200" r="150" fill="none" stroke="#ffe39a" stroke-width="2"/>
+      <g class="core">
+        <circle cx="200" cy="200" r="66" fill="url(#disc)" stroke="url(#gold)" stroke-width="3"/>
+        <circle cx="200" cy="200" r="58" fill="none" stroke="#f0c35a" stroke-opacity=".5" stroke-dasharray="2 5"/>
+        <text class="om" x="200" y="206" text-anchor="middle" dominant-baseline="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="78" fill="#ffd77a" filter="url(#bloom)">ॐ</text>
+      </g>
+      <g class="chakra"><circle cx="200" cy="200" r="80" fill="none" stroke="#ffe39a" stroke-width="2" stroke-dasharray="6 14" stroke-linecap="round"/></g>
+    </svg>
+  </div>
+
+  <div class="altar">
+    <svg class="diya" viewBox="0 0 54 66" aria-hidden="true"><use href="#diyaShape"/></svg>
+    <button id="mic" type="button" hidden aria-label="Speak your question">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+    </button>
+    <svg class="diya" viewBox="0 0 54 66" aria-hidden="true"><use href="#diyaShape"/></svg>
+  </div>
+  <div id="status" role="status">Type your question below.</div>
+
+  <form id="f">
+    <input id="q" autocomplete="off" placeholder="e.g. I failed my exam and feel lost" aria-label="Your question">
+    <button id="ask" type="submit">Ask</button>
+  </form>
+  <div class="chips" id="chips"></div>
+
+  <div id="help" hidden role="alert">
+    <strong>You are not alone.</strong> If you are thinking about ending your life, please talk to someone now.
+    In India call Tele-MANAS <strong>14416</strong> (free, 24/7) or KIRAN <strong>1800-599-0019</strong>. Elsewhere, call your local emergency number.
+  </div>
+
+  <section id="answer" hidden aria-live="polite">
+    <svg class="medal" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="28" fill="#10103a" stroke="url(#gold)" stroke-width="2"/>
+      <g id="medalPetals"></g>
+      <circle cx="30" cy="30" r="5" fill="#ffe39a"/>
+    </svg>
+    <p class="ref" id="ref"></p>
+    <p class="sa" id="sa"></p>
+    <svg class="orn" viewBox="0 0 140 14" aria-hidden="true"><path d="M0 7h52M88 7h52" stroke="#f0c35a" stroke-opacity=".6"/><path d="M70 1l6 6-6 6-6-6z" fill="#f0c35a"/><circle cx="58" cy="7" r="2" fill="#f48fb1"/><circle cx="82" cy="7" r="2" fill="#f48fb1"/></svg>
+    <p class="en" id="en"></p>
+    <div class="row">
+      <button id="replay" type="button">Hear again</button>
+      <button id="stop" type="button">Stop</button>
+      <button id="another" type="button">Another verse</button>
+    </div>
+  </section>
+
+  <div class="opts">
+    <label><input type="checkbox" id="drone" checked> Tanpura drone</label>
+    <label><input type="checkbox" id="auto" checked> Speak answers</label>
+  </div>
+</main>
+<svg id="pond" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<footer>Sanskrit text is public domain; the English meanings were written for this app. A verse is offered for reflection, not as medical, legal or financial advice.</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="dg"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#7a3512"/></linearGradient>
+    <linearGradient id="dfl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2561f"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+    <g id="diyaShape">
+      <circle class="gl" cx="27" cy="26" r="24" fill="url(#dg)"/>
+      <path class="fl" d="M27 8c6 9 7 15 0 22c-7-7-6-13 0-22z" fill="url(#dfl)"/>
+      <path d="M4 40c6 18 40 18 46 0c-6 3-17 5-23 5s-17-2-23-5z" fill="url(#clay)"/>
+      <path d="M4 40c6 3 17 5 23 5s17-2 23-5" fill="none" stroke="#ffcf6b" stroke-width="1.5"/>
+      <path d="M22 59h10l3 5H19z" fill="#7a3512"/>
+    </g>
+  </defs>
+</svg>
+
+<script src="verses.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const halo = $('halo'), statusEl = $('status'), q = $('q'), mic = $('mic');
+const V = window.VERSES, W = window.WORDS, P = window.PHRASES;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rot = (i, n) => `rotate(${(i * 360 / n).toFixed(2)} 200 200)`;
+
+// ---------- Build the prabhavali ----------
+{
+  let s = '';
+  for (let i = 0; i < 48; i++) s += `<path d="M197 200 L200 ${i % 2 ? 22 : 8} L203 200Z" fill="#ffd77a" opacity="${i % 2 ? .18 : .3}" transform="${rot(i, 48)}"/>`;
+  $('rays').innerHTML = s;
+  s = '';
+  for (let i = 0; i < 28; i++) s += `<g transform="${rot(i, 28)}"><path class="flame" style="animation-delay:${(-i * .37).toFixed(2)}s" d="M200 22c9 13 12 23 0 34c-12-11-9-21 0-34z" fill="url(#fg)"/></g>`;
+  $('flames').innerHTML = s;
+  s = '';
+  for (let i = 0; i < 56; i++) s += `<circle cx="200" cy="${i % 2 ? 46 : 47}" r="${i % 2 ? 1.6 : 2.8}" fill="${i % 2 ? '#f48fb1' : '#ffe39a'}" transform="${rot(i, 56)}"/>`;
+  s += `<circle cx="200" cy="200" r="153" fill="none" stroke="#f0c35a" stroke-opacity=".5" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+  $('beads').innerHTML = s;
+  const petal = (y1, y2, w) => `M200 ${y1}C${200 + w} ${y1 + (y2 - y1) * .35} ${200 + w * .8} ${y2 - 10} 200 ${y2}C${200 - w * .8} ${y2 - 10} ${200 - w} ${y1 + (y2 - y1) * .35} 200 ${y1}Z`;
+  s = '';
+  for (let i = 0; i < 12; i++) s += `<path d="${petal(68, 136, 26)}" fill="#7d2e64" stroke="#f0c35a" stroke-opacity=".7" stroke-width="1.2" transform="${rot(i + .5, 12)}"/>`;
+  $('petals2').innerHTML = s;
+  s = '';
+  for (let i = 0; i < 16; i++) s += `<path d="${petal(96, 140, 15)}" fill="url(#pg)" fill-opacity=".85" stroke="#ffe39a" stroke-width="1" transform="${rot(i, 16)}"/>`;
+  $('petals1').innerHTML = s;
+  s = '';
+  for (let i = 0; i < 8; i++) s += `<path d="M30 8C36 14 36 22 30 26C24 22 24 14 30 8Z" fill="url(#pg)" transform="rotate(${i * 45} 30 30)"/>`;
+  $('medalPetals').innerHTML = s;
+}
+
+// ---------- Marigold toran (garland across the top) ----------
+function drawToran() {
+  const svg = $('toran'), w = svg.clientWidth || innerWidth, swag = 150, n = Math.max(2, Math.round(w / swag)), sw = w / n;
+  svg.setAttribute('viewBox', `0 0 ${w} 78`);
+  let s = `<rect width="${w}" height="6" fill="#7a3512"/>`;
+  for (let k = 0; k < n; k++) {
+    const x0 = k * sw;
+    for (let j = 0; j <= 12; j++) {
+      const t = j / 12, x = x0 + t * sw, y = 8 + Math.sin(t * Math.PI) * 30;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${j % 3 ? 6.5 : 7.5}" fill="${j % 2 ? '#f59e0b' : '#fbbf24'}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#c2410c" opacity=".6"/>`;
+    }
+    const cx = x0 + sw / 2;
+    s += `<g class="sway" style="animation-delay:${(-k * .7).toFixed(1)}s"><line x1="${cx}" y1="38" x2="${cx}" y2="58" stroke="#f59e0b" stroke-width="2"/>`
+      + `<path d="M${cx} 56c7 4 7 13 0 19c-7-6-7-15 0-19z" fill="#2f8f4e"/><circle cx="${cx}" cy="55" r="4" fill="#fbbf24"/></g>`;
+    s += `<path d="M${x0 + 4} 8c4 10 4 18 0 24c-4-6-4-14 0-24z" fill="#2f8f4e" opacity=".9"/>`;
+  }
+  svg.innerHTML = s;
+}
+
+// ---------- Lotus pond ----------
+function lotus(x, y, s, d) {
+  const p = (a, len, w, fill) => `<path d="M0 0C${w} ${-len * .4} ${w * .6} ${-len * .9} 0 ${-len}C${-w * .6} ${-len * .9} ${-w} ${-len * .4} 0 0Z" fill="${fill}" transform="rotate(${a})"/>`;
+  let g = `<g class="bob" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${s})">`;
+  g += `<ellipse cx="0" cy="4" rx="46" ry="9" fill="#1f6b4a"/><ellipse cx="0" cy="3" rx="40" ry="6" fill="#2f8f5e"/>`;
+  [-70, 70, -45, 45].forEach(a => g += p(a, 34, 14, '#e8789f'));
+  [-22, 22].forEach(a => g += p(a, 40, 15, '#f7a8c2'));
+  g += p(0, 44, 15, '#ffd6e4');
+  g += `<circle cx="0" cy="-12" r="4" fill="#ffd77a"/></g></g>`;
+  return g;
+}
+{
+  let s = `<defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b4a"/><stop offset="1" stop-color="#04122a"/></linearGradient></defs>`;
+  s += `<path d="M0 60Q300 40 600 58T1200 54V170H0Z" fill="url(#water)"/>`;
+  s += `<path d="M0 60Q300 40 600 58T1200 54" fill="none" stroke="#f0c35a" stroke-opacity=".25"/>`;
+  [[140, 120, .7], [420, 140, .5], [760, 118, .6], [1050, 140, .45]].forEach(([x, y, r], i) =>
+    s += `<ellipse class="rip" style="animation-delay:${i * 1.5}s" cx="${x}" cy="${y}" rx="${60 * r}" ry="${10 * r}" fill="none" stroke="#9fb5ff" stroke-opacity=".5"/>`);
+  [[70, 112, 1.2], [260, 128, .9], [330, 96, .7], [520, 118, .8], [860, 102, .75], [920, 132, 1.15], [1130, 110, .85]].forEach(([x, y, k], i) =>
+    s += `<g class="bob" style="animation-delay:${-i * 1.3}s"><ellipse cx="${x}" cy="${y}" rx="${50 * k}" ry="${11 * k}" fill="#1d5e45"/><path d="M${x} ${y}L${x + 48 * k} ${y - 4 * k}L${x + 44 * k} ${y + 5 * k}Z" fill="#04122a"/></g>`);
+  s += lotus(180, 112, 1.25, -1) + lotus(640, 100, 1.5, -3) + lotus(1010, 118, 1.1, -5) + lotus(410, 132, .8, -2);
+  $('pond').innerHTML = s;
+}
+
+// ---------- Sky: gold dust and falling petals ----------
+const cv = $('sky'), cx = cv.getContext('2d');
+let motes = [], petals = [], dpr = 1;
+function sizeSky() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.min(90, Math.round(innerWidth * innerHeight / 14000));
+  motes = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, v: .08 + Math.random() * .25, p: Math.random() * 6.28, d: (Math.random() - .5) * .2 }));
+}
+function shower(n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) petals.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, s: 6 + Math.random() * 7, vy: .6 + Math.random() * 1, vx: (Math.random() - .5) * .6, a: Math.random() * 6.28, va: (Math.random() - .5) * .04, w: Math.random() * 6.28, c: ['#f7a8c2', '#e8789f', '#ffd6e4', '#fbbf24', '#f59e0b'][i % 5] });
+}
+let boost = 0;
+function frame(t) {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const m of motes) {
+    m.y -= m.v * (1 + boost); m.x += m.d + Math.sin(t / 3000 + m.p) * .15;
+    if (m.y < -5) { m.y = innerHeight + 5; m.x = Math.random() * innerWidth; }
+    const a = .35 + .45 * Math.sin(t / 700 + m.p);
+    cx.globalAlpha = Math.max(0, a); cx.fillStyle = '#ffe39a';
+    cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.28); cx.fill();
+  }
+  petals = petals.filter(p => p.y < innerHeight + 30);
+  for (const p of petals) {
+    p.w += .03; p.y += p.vy; p.x += p.vx + Math.sin(p.w) * .8; p.a += p.va;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.scale(1, .55 + .45 * Math.sin(p.w * 2));
+    cx.globalAlpha = .9; cx.fillStyle = p.c;
+    cx.beginPath(); cx.moveTo(0, -p.s); cx.quadraticCurveTo(p.s * .8, 0, 0, p.s); cx.quadraticCurveTo(-p.s * .8, 0, 0, -p.s); cx.fill();
+    cx.restore();
+  }
+  cx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(frame);
+}
+sizeSky(); drawToran(); requestAnimationFrame(frame);
+const ro = new ResizeObserver(() => { sizeSky(); drawToran(); }); ro.observe(document.body);
+
+const setMode = m => { halo.className = m || ''; boost = m === 'speaking' ? 1.2 : m === 'thinking' ? 2.5 : 0; };
+const say = t => { statusEl.textContent = t; };
+
+// ---------- Matching ----------
+const wordIndex = {};
+for (const [theme, words] of Object.entries(W)) for (const w of words) (wordIndex[w] ||= []).push(theme);
+function themesOf(text) {
+  const t = ' ' + text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const hits = {};
+  // Who or where a problem is about counts less than how the person feels
+  const CONTEXT = { relationships: .4, work: .5, study: .5, mind: .5, career: .7, identity: .4 };
+  const add = th => { hits[th] = (hits[th] || 0) + (CONTEXT[th] || 1); };
+  for (const [ph, ths] of Object.entries(P)) if (t.includes(' ' + ph + ' ')) ths.forEach(add);
+  for (const w of t.trim().split(' ')) {
+    for (const c of new Set([w, w.replace(/(ing|ed|es|s)$/, '')])) (wordIndex[c] || []).forEach(add);
+  }
+  return hits;
+}
+const recent = [];
+function pick(text) {
+  const hits = themesOf(text), crisis = !!hits.crisis;
+  const scored = V.map(v => { let s = 0; v.themes.forEach((th, i) => { if (hits[th]) s += hits[th] * (i === 0 ? 3 : i === 1 ? 2 : 1); }); return { v, s }; });
+  const best = Math.max(...scored.map(x => x.s));
+  let pool;
+  if (crisis) pool = V.filter(v => ['6.5', '2.40', '6.40', '18.66'].includes(v.id));
+  else if (best <= 0) pool = V.filter(v => ['2.47', '6.5', '2.14', '18.66', '2.48', '6.35'].includes(v.id));
+  else pool = scored.filter(x => x.s >= best * 0.75).map(x => x.v);
+  const fresh = pool.filter(v => !recent.includes(v.id)), list = fresh.length ? fresh : pool;
+  const v = list[Math.floor(Math.random() * list.length)];
+  recent.push(v.id); if (recent.length > 6) recent.shift();
+  return { v, crisis };
+}
+
+// ---------- Voice ----------
+let tts = null, manifest = {};
+const hasClaude = !!(window.claude && window.claude.use);
+fetch('audio/manifest.json').then(r => r.ok ? r.json() : {}).then(m => { manifest = m || {}; }).catch(() => {});
+const TONE = { comforting: { rate: .78, pitch: .78 }, firm: { rate: .86, pitch: .72 }, uplifting: { rate: .88, pitch: .82 }, serene: { rate: .8, pitch: .76 } };
+const NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy'];
+const words = n => n < 20 ? NUM[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + NUM[n % 10] : '');
+const intro = v => { const [c, n] = v.id.split('.').map(Number); return `Chapter ${words(c)}, verse ${words(n)}.`; };
+
+let ac = null, droneGain = null;
+function audioCtx() {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    ac = new C(); droneGain = ac.createGain(); droneGain.gain.value = 0;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    lp.connect(droneGain); droneGain.connect(ac.destination);
+    [[130.81, .22], [196.0, .14], [261.63, .12], [65.41, .2], [131.2, .12]].forEach(([f, g], i) => {
+      const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f;
+      const og = ac.createGain(); og.gain.value = g * .35;
+      const lfo = ac.createOscillator(); lfo.frequency.value = .11 + i * .037;
+      const lg = ac.createGain(); lg.gain.value = g * .2;
+      lfo.connect(lg); lg.connect(og.gain); o.connect(og); og.connect(lp); o.start(); lfo.start();
+    });
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function droneTo(level, secs) {
+  if (!$('drone').checked && level > 0) return;
+  const c = audioCtx(); if (!c) return;
+  droneGain.gain.cancelScheduledValues(c.currentTime);
+  droneGain.gain.setValueAtTime(droneGain.gain.value, c.currentTime);
+  droneGain.gain.linearRampToValueAtTime(level, c.currentTime + secs);
+}
+function bell() {
+  const c = audioCtx(); if (!c) return;
+  [[528, .18], [1056, .06], [1584, .03], [792, .05]].forEach(([f, g]) => {
+    const o = c.createOscillator(), e = c.createGain();
+    o.frequency.value = f; e.gain.setValueAtTime(g, c.currentTime); e.gain.exponentialRampToValueAtTime(.0001, c.currentTime + 5);
+    o.connect(e); e.connect(c.destination); o.start(); o.stop(c.currentTime + 5.1);
+  });
+}
+
+let audioEl = null, speakToken = 0;
+const textSpeaking = on => $('answer').classList.toggle('speaking-text', on);
+function stopVoice() {
+  speakToken++;
+  if (audioEl) { audioEl.pause(); audioEl = null; }
+  if (tts) { try { tts.stop(); } catch (e) {} }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  droneTo(0, 1.5); setMode(''); textSpeaking(false);
+}
+function pickBrowserVoice() {
+  const vs = speechSynthesis.getVoices();
+  const male = /(male|rishi|daniel|arthur|george|david|guy|ravi|prabhat|aaron|fred)/i;
+  for (const p of [/en-IN/i, /en-GB/i, /en/i]) { const m = vs.find(v => p.test(v.lang) && male.test(v.name)); if (m) return m; }
+  return vs.find(v => /en-IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+async function speakVerse(v) {
+  stopVoice();
+  const my = ++speakToken;
+  const done = () => { if (my === speakToken) { droneTo(0, 3); setMode(''); textSpeaking(false); say('Ask another question whenever you are ready.'); } };
+  setMode('speaking'); bell();
+  setTimeout(() => { if (my === speakToken) textSpeaking(true); }, 2600);
+  const file = manifest[v.id];
+  if (file) {
+    audioEl = new Audio(file); audioEl.onended = done; audioEl.onerror = done;
+    try { await audioEl.play(); return; } catch (e) { audioEl = null; }
+  }
+  droneTo(.5, 2.5);
+  const t = TONE[v.tone] || TONE.serene;
+  if (tts) {
+    try {
+      await new Promise(r => setTimeout(r, 900)); if (my !== speakToken) return;
+      await tts.speak([{ text: intro(v), voice: 'rounded', rate: .75, language: 'en' }, { text: v.en, voice: 'rounded', rate: Math.max(.7, t.rate), language: 'en' }]);
+    } catch (e) { if (e && e.code === 'not_granted') tts = null; }
+    return done();
+  }
+  if (window.speechSynthesis) {
+    const voice = pickBrowserVoice(), parts = [intro(v), v.en];
+    parts.forEach((txt, i) => {
+      const u = new SpeechSynthesisUtterance(txt);
+      if (voice) u.voice = voice; u.rate = t.rate; u.pitch = t.pitch;
+      if (i === parts.length - 1) { u.onend = done; u.onerror = done; }
+      setTimeout(() => { if (my === speakToken) speechSynthesis.speak(u); }, i === 0 ? 900 : 0);
+    });
+    return;
+  }
+  done();
+}
+
+// ---------- Answer ----------
+let last = null;
+function show(v, crisis) {
+  last = v;
+  $('help').hidden = !crisis;
+  $('ref').textContent = `Bhagavad Gita ${v.id.replace('.', ' · ')}`;
+  const sa = $('sa'); sa.textContent = '';
+  v.sa.split(' / ').forEach(line => { const s = document.createElement('span'); s.textContent = line; sa.append(s); });
+  const en = $('en'); en.textContent = '';
+  v.en.split(' ').forEach((w, i) => { const s = document.createElement('i'); s.textContent = w; s.style.animationDelay = (1 + i * .09).toFixed(2) + 's'; en.append(s, ' '); });
+  const a = $('answer'); a.hidden = false; a.classList.remove('show'); void a.offsetWidth; a.classList.add('show');
+  shower(46);
+  if ($('auto').checked) speakVerse(v); else { setMode(''); say('Press "Hear again" to listen.'); }
+  setTimeout(() => a.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 300);
+}
+function ask(text) {
+  text = (text || '').trim();
+  if (!text) { say('Tell me what is on your mind first.'); return; }
+  stopVoice(); setMode('thinking'); say('Seeking the verse for you…');
+  const { v, crisis } = pick(text);
+  setTimeout(() => show(v, crisis), 1400);
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); audioCtx(); ask(q.value); });
+$('replay').onclick = () => { audioCtx(); last && speakVerse(last); };
+$('stop').onclick = () => { stopVoice(); say('Stopped.'); };
+$('another').onclick = () => { audioCtx(); ask(q.value || 'peace'); };
+$('drone').onchange = e => { if (!e.target.checked) droneTo(0, .5); };
+const SAMPLES = ['I failed my exam', 'My father passed away', 'I can\'t control my anger', 'I am addicted to my phone', 'I feel worthless', 'Worried about money'];
+$('chips').innerHTML = SAMPLES.map(s => `<button type="button">${s}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; audioCtx(); q.value = b.textContent; ask(b.textContent); });
+
+// ---------- Listening ----------
+let listening = false;
+function endListening() {
+  listening = false; mic.classList.remove('on'); setMode('');
+  if (q.value.trim()) ask(q.value); else say('I did not catch that. Try again or type.');
+}
+if (hasClaude) {
+  window.claude.use('tts').then(t => { tts = t; }).catch(() => {});
+  window.claude.use('dictation').then(d => {
+    if (!d) return;
+    let base = '';
+    d.onPartial(({ text }) => { q.value = (base + ' ' + text).trim(); });
+    d.onFinal(({ text }) => { base = (base + ' ' + text).trim(); q.value = base; });
+    d.onState(({ state }) => {
+      if (state === 'listening') { listening = true; mic.classList.add('on'); setMode('listening'); say('Listening… press the mic again when done.'); }
+      else if (listening) endListening();
+    });
+    mic.onclick = () => {
+      if (listening) { d.stop().catch(() => {}); return; }
+      stopVoice(); base = ''; q.value = ''; audioCtx();
+      d.start().catch(err => { if (err && err.code === 'not_granted') mic.hidden = true; say('The microphone is not available. Please type instead.'); });
+    };
+    mic.hidden = false; say('Press the mic and speak, or type below.');
+  }).catch(() => {});
+} else {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false;
+    rec.onresult = e => { q.value = Array.from(e.results).map(r => r[0].transcript).join(' '); };
+    rec.onerror = e => { if (e.error === 'not-allowed') { mic.hidden = true; say('Microphone blocked. Please type instead.'); } };
+    rec.onend = () => { if (listening) endListening(); };
+    mic.onclick = () => {
+      if (listening) { rec.stop(); return; }
+      stopVoice(); q.value = ''; audioCtx();
+      try { rec.start(); listening = true; mic.classList.add('on'); setMode('listening'); say('Listening…'); } catch (e) {}
+    };
+    mic.hidden = false; say('Press the mic and speak, or type below.');
+  }
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+}
+}
+</script>
+</body>
+</html>
