@@ -12,9 +12,22 @@ Speak or type; replies are read aloud in a slow, deep voice over a soft tanpura 
   is dropped, so a misremembered or made-up verse never reaches the screen. The rules Acharya follows are `RULES` in `index.html`.
 - **Verse mode (anywhere else, or when Claude is unavailable):** Acharya answers with the best matching verse.
 
+## Malayalam
+Use the English / മലയാളം switch at the top (typing in Malayalam script switches it too). In Malayalam:
+- The page text, greeting, sample questions and helpline note are in Malayalam (Tele-MANAS 14416 speaks
+  Malayalam; DISHA 1056 is Kerala's helpline).
+- Acharya replies in natural spoken Malayalam, and also understands Manglish.
+- Verse cards show the Sanskrit in Malayalam script. The 44 hand-picked verses also have a Malayalam meaning
+  (`tools/meanings_ml/curated.json`); for the others Acharya explains the meaning in Malayalam.
+- Replies are read aloud in Malayalam: the verse number, the shloka in Malayalam script, then the meaning.
+  This uses Claude's voice where it offers Malayalam, otherwise the device's own Malayalam voice.
+- Speech input asks for Malayalam; where that is not available, type instead.
+- Malayalam questions are matched to verses through a list of common Malayalam and Manglish words
+  (`ML_HINTS` in `index.html`), so add words there if a question finds poor verses.
+
 ## Files
 - `index.html`: the whole app (no build step, no server code)
-- `library.json`: all 701 verses: id, speaker, Devanagari, IAST transliteration and an English meaning
+- `library.json`: all 701 verses: id, speaker, Devanagari, IAST transliteration, Malayalam script and an English meaning (plus a Malayalam meaning for 44 verses)
 - `verses.js`: 44 hand-picked verses used by verse mode with themes, tone and a plain "when it helps" line, plus keyword lists
 - `search-worker.js`: meaning search, run in the background so animations stay smooth
 - `model/`: the BGE-small search model (Xenova/bge-small-en-v1.5, 8-bit, 34 MB) from Hugging Face

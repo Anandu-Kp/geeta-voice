@@ -6,17 +6,17 @@
 <title>Ask the Gita</title>
 <meta name="claude:search" content="A voice chat with Acharya, an AI guide who listens to your problems like a kind pandit and weaves in verses from the Bhagavad Gita, searching all 701 verses. Speak or type; the guide replies in conversation, shows each verse as a gold card with the Devanagari Sanskrit, transliteration and English meaning, and reads it aloud over a tanpura drone. Styled like a Pichwai temple painting at night with a glowing Om halo, marigold garland, diyas and a lotus pond. Also called a Gita chatbot, spiritual guide or verse oracle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#0b0c2e;--deep:#05061a;--ink:#f6eedb;--soft:#c9c3e0;--gold:#f0c35a;--gold2:#ffe39a;--pink:#f48fb1;--line:#3a3570}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--deep)}
-body{margin:0;color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+body{margin:0;color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Malayalam",system-ui,sans-serif;min-height:100vh;overflow-x:clip;
   background:radial-gradient(90% 620px at 50% 300px,#2a2266 0%,#16154a 45%,transparent 75%) no-repeat,linear-gradient(var(--night),var(--deep) 1400px)}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #toran{display:block;width:100%;height:78px;position:relative;z-index:2}
 main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 16px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
-h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit",serif;margin:0 0 6px;
+h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit","Noto Serif Malayalam",serif;margin:0 0 6px;
   background:linear-gradient(100deg,#c8902a 0%,var(--gold2) 30%,#fff6d6 45%,var(--gold) 60%,#c8902a 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
 @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
@@ -66,11 +66,11 @@ h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit",serif;margin:
 .me{align-self:flex-end;max-width:85%;background:#262367;border:1px solid #4d4796;border-radius:18px 18px 6px 18px;padding:10px 16px;white-space:pre-wrap;animation:rise .6s ease-out both}
 .guide{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:start;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .av{width:42px;height:42px}
-.body{background:#15144bdd;border:1px solid #f0c35a55;border-radius:6px 18px 18px 18px;padding:12px 16px 8px;font:18px/1.6 "Tiro Devanagari Sanskrit",Georgia,serif;box-shadow:0 0 30px #f0c35a12}
+.body{background:#15144bdd;border:1px solid #f0c35a55;border-radius:6px 18px 18px 18px;padding:12px 16px 8px;font:18px/1.6 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;box-shadow:0 0 30px #f0c35a12}
 .body p{margin:0 0 10px}
-.name{font:600 13px Mukta,sans-serif;color:var(--gold);margin:0 0 2px}
+.name{font:600 13px Mukta,"Noto Sans Malayalam",sans-serif;color:var(--gold);margin:0 0 2px}
 .tools{display:flex;gap:8px;margin:2px 0 4px}
-.tools button{font:600 13px Mukta,sans-serif;min-height:36px;padding:0 12px;background:transparent;border:1px solid #f0c35a77;color:var(--gold);border-radius:18px}
+.tools button{font:600 13px Mukta,"Noto Sans Malayalam",sans-serif;min-height:36px;padding:0 12px;background:transparent;border:1px solid #f0c35a77;color:var(--gold);border-radius:18px}
 .dots{display:inline-flex;gap:6px;padding:6px 0 12px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:dot 1.4s ease-in-out infinite}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
@@ -80,14 +80,18 @@ h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit",serif;margin:
 .vcard{position:relative;text-align:center;margin:18px 0 14px;padding:26px 14px 14px;border-radius:16px;background:linear-gradient(#1d1a55,#0f0f38);
   border:1.5px solid #f0c35aaa;box-shadow:inset 0 0 0 4px #0f0f38,inset 0 0 0 5px #f0c35a44,0 0 40px #f0c35a22;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
 .medal{position:absolute;left:50%;top:-18px;width:36px;height:36px;transform:translateX(-50%)}
-.ref{font:400 18px "Tiro Devanagari Sanskrit",serif;color:var(--gold);margin:0}
-.sa{font:italic 16px/1.7 "Tiro Devanagari Sanskrit",Georgia,serif;color:var(--pink);margin:6px 0 10px}
+.ref{font:400 18px "Tiro Devanagari Sanskrit","Noto Serif Malayalam",serif;color:var(--gold);margin:0}
+.sa{font:italic 16px/1.7 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;color:var(--pink);margin:6px 0 10px}
 .sa span{display:block}
-.dev{font:400 19px/1.75 "Tiro Devanagari Sanskrit",serif;color:#ffe9b0;margin:8px 0 2px}
+.dev{font:400 19px/1.75 "Tiro Devanagari Sanskrit","Noto Serif Malayalam",serif;color:#ffe9b0;margin:8px 0 2px}
 .dev span,.ia span{display:block}
-.ia{font:italic 14px/1.6 "Tiro Devanagari Sanskrit",Georgia,serif;color:var(--pink);opacity:.85;margin:4px 0 10px}
+.ia{font:italic 14px/1.6 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;color:var(--pink);opacity:.85;margin:4px 0 10px}
+.langs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;margin:4px 0 2px}
+.langs button{font:600 15px Mukta,"Noto Sans Malayalam",sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:24px;background:transparent;color:var(--soft);cursor:pointer;transition:background .4s,color .4s}
+.langs button[aria-pressed=true]{background:linear-gradient(#ffe39a,#e0a93a);color:#2a1606}
+.ml-mode .body,.ml-mode .en{line-height:1.75}
 .who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:2px 0 0}
-.en{font:400 18px/1.55 "Tiro Devanagari Sanskrit",Georgia,serif;margin:0;color:#fff3d0}
+.en{font:400 18px/1.55 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;margin:0;color:#fff3d0}
 .speaking-now .body{box-shadow:0 0 34px #f0c35a40;border-color:#f0c35aaa}
 
 #help{background:#3b1030;border:1.5px solid var(--pink);border-radius:16px;padding:12px 16px;font-size:16px;text-align:left}
@@ -132,8 +136,9 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
 <canvas id="sky" aria-hidden="true"></canvas>
 <svg id="toran" aria-hidden="true"></svg>
 <main id="main">
-  <h1>Ask the Gita</h1>
-  <p class="sub">Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.</p>
+  <h1 data-t="h1">Ask the Gita</h1>
+  <p class="sub" data-t="sub">Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.</p>
+  <div class="langs" role="group" aria-label="Language / ഭാഷ"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ml" lang="ml">മലയാളം</button></div>
 
   <div id="halo" aria-hidden="true">
     <svg viewBox="0 0 400 400">
@@ -174,9 +179,9 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
   <div class="chips" id="chips"></div>
 
   <div class="opts">
-    <label><input type="checkbox" id="drone" checked> Tanpura drone</label>
-    <label><input type="checkbox" id="auto" checked> Speak replies</label>
-    <button type="button" id="reset">New conversation</button>
+    <label><input type="checkbox" id="drone" checked> <span data-t="drone">Tanpura drone</span></label>
+    <label><input type="checkbox" id="auto" checked> <span data-t="auto">Speak replies</span></label>
+    <button type="button" id="reset" data-t="reset">New conversation</button>
   </div>
   <p id="semstat" class="semstat"></p>
 </main>
@@ -187,11 +192,11 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
     </button>
     <input id="q" autocomplete="off" placeholder="Share what is on your mind…" aria-label="Your message">
-    <button id="send" type="submit">Send</button>
+    <button id="send" type="submit" data-t="send">Send</button>
   </form>
 </div>
 <svg id="pond" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-<footer>Acharya is an AI, not a person or a teacher of any tradition. Verses come only from the app's checked library: Sanskrit is public domain; English meanings were written for this app. Not medical, legal or financial advice.</footer>
+<footer data-t="footer">Acharya is an AI, not a person or a teacher of any tradition. Verses come only from the app's checked library: Sanskrit is public domain; English meanings were written for this app. Not medical, legal or financial advice.</footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -323,6 +328,7 @@ const say = t => { statusEl.textContent = t; };
 const wordIndex = {};
 for (const [theme, words] of Object.entries(W)) for (const w of words) (wordIndex[w] ||= []).push(theme);
 function themesOf(text) {
+  text = text + ' ' + mlHints(text);
   const t = ' ' + text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
   const hits = {};
   const CONTEXT = { relationships: .4, work: .5, study: .5, mind: .5, career: .7, identity: .4 };
@@ -375,6 +381,71 @@ function pick(text, sims) {
   return v;
 }
 
+// ---------- Language ----------
+const T = {
+  en: {
+    h1: 'Ask the Gita', sub: 'Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.',
+    name: 'Acharya', ph: 'Share what is on your mind…', send: 'Send', drone: 'Tanpura drone', auto: 'Speak replies', reset: 'New conversation', listen: 'Listen', mic: 'Speak to Acharya',
+    footer: 'Acharya is an AI, not a person or a teacher of any tradition. Verses come only from the app\'s checked library: Sanskrit is public domain; English meanings were written for this app. Not medical, legal or financial advice.',
+    greet: 'Namaste. I\'m Acharya, an AI guide who draws on the wisdom of the Bhagavad Gita. Sit with me for a while. What\'s on your heart today?',
+    ready: 'Listening for you', speaking: 'Acharya is speaking', empty: 'Share what is on your mind first', think: 'Acharya is reflecting…', hello: 'Namaste',
+    nocatch: 'I did not catch that. Try again or type.', listening: 'Listening… tap the mic when done', micno: 'Microphone unavailable, please type', micblock: 'Microphone blocked, please type',
+    micml: 'Malayalam speech input isn\'t available here. Please type in Malayalam.', novoice: 'This device has no Malayalam voice, so the reply is shown as text',
+    pause: 'Acharya needs a short pause. Please try again in a minute.',
+    statAi: 'Conversation by Claude · verses from the app\'s library of all 701 verses', statVerse: 'Verse mode: Claude is not available here, so Acharya answers with a matching verse',
+    chips: ['I failed my exam and feel lost', 'My father passed away', 'I can\'t control my anger', 'I feel worthless', 'Worried about money', 'Who are you?'],
+    crisis: '<strong>You are not alone.</strong> If you are thinking about ending your life, please talk to someone now. In India call Tele-MANAS <strong>14416</strong> (free, 24/7) or KIRAN <strong>1800-599-0019</strong>. Elsewhere, call your local emergency number.',
+    leads: { comforting: 'I hear you. Let these words of Krishna sit with you for a moment:', firm: 'Listen to what Krishna tells Arjuna, for it speaks to this:', uplifting: 'There is strength in these words of Krishna:', serene: 'Krishna offers this, to quiet the heart:', other: 'Krishna says:' },
+    ref: 'Bhagavad Gita', speaks: sp => sp + ' speaks'
+  },
+  ml: {
+    h1: 'ഗീതയോട് ചോദിക്കാം', sub: 'ആചാര്യയോട് സംസാരിക്കൂ. നിങ്ങളെ കേട്ട്, ഭഗവദ്ഗീതയുടെ ജ്ഞാനത്തോടെ മറുപടി പറയുന്ന ഒരു AI വഴികാട്ടി.',
+    name: 'ആചാര്യ', ph: 'ഇവിടെ എഴുതൂ…', send: 'അയക്കൂ', drone: 'തംബുരു നാദം', auto: 'മറുപടി ഉറക്കെ കേൾക്കാം', reset: 'പുതിയ സംഭാഷണം', listen: 'കേൾക്കുക', mic: 'ആചാര്യയോട് സംസാരിക്കൂ',
+    footer: 'ആചാര്യ ഒരു AI ആണ്; ഒരു വ്യക്തിയോ ഏതെങ്കിലും പരമ്പരയിലെ ഗുരുവോ അല്ല. ശ്ലോകങ്ങൾ ആപ്പിലെ പരിശോധിച്ച ശേഖരത്തിൽ നിന്ന് മാത്രം: സംസ്കൃതം പൊതുസ്വത്താണ്; അർത്ഥങ്ങൾ ഈ ആപ്പിനായി എഴുതിയതാണ്. ഇത് വൈദ്യ, നിയമ, സാമ്പത്തിക ഉപദേശമല്ല.',
+    greet: 'നമസ്കാരം. ഞാൻ ആചാര്യ, ഭഗവദ്ഗീതയുടെ ജ്ഞാനത്തിൽ നിന്ന് സംസാരിക്കുന്ന ഒരു AI വഴികാട്ടിയാണ്. കുറച്ചുനേരം എന്റെ കൂടെ ഇരിക്കൂ. ഇന്ന് മനസ്സിൽ എന്താണ്?',
+    ready: 'ഞാൻ കേൾക്കുന്നുണ്ട്', speaking: 'ആചാര്യ സംസാരിക്കുന്നു', empty: 'ആദ്യം മനസ്സിലുള്ളത് പറയൂ', think: 'ആചാര്യ ആലോചിക്കുന്നു…', hello: 'നമസ്കാരം',
+    nocatch: 'എനിക്ക് വ്യക്തമായില്ല. ഒന്നുകൂടി പറയൂ, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ.', listening: 'കേൾക്കുന്നു… പറഞ്ഞുകഴിഞ്ഞാൽ മൈക്കിൽ തൊടൂ', micno: 'മൈക്ക് ലഭ്യമല്ല, ദയവായി ടൈപ്പ് ചെയ്യൂ', micblock: 'മൈക്ക് തടഞ്ഞിരിക്കുന്നു, ദയവായി ടൈപ്പ് ചെയ്യൂ',
+    micml: 'ഇവിടെ മലയാളം ശബ്ദം തിരിച്ചറിയാൻ കഴിയില്ല. ദയവായി മലയാളത്തിൽ ടൈപ്പ് ചെയ്യൂ.', novoice: 'ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദമില്ല, അതിനാൽ മറുപടി എഴുത്തായി കാണിക്കുന്നു',
+    pause: 'ആചാര്യയ്ക്ക് അല്പം വിശ്രമം വേണം. ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.',
+    statAi: 'സംഭാഷണം Claude വഴി · ശ്ലോകങ്ങൾ ആപ്പിലെ 701 ശ്ലോകങ്ങളുടെ ശേഖരത്തിൽ നിന്ന്', statVerse: 'ശ്ലോക മോഡ്: ഇവിടെ Claude ലഭ്യമല്ല, അതിനാൽ ആചാര്യ യോജിച്ച ഒരു ശ്ലോകം കൊണ്ട് മറുപടി നൽകുന്നു',
+    chips: ['പരീക്ഷയിൽ തോറ്റു, ആകെ വിഷമം', 'അച്ഛൻ മരിച്ചുപോയി', 'ദേഷ്യം നിയന്ത്രിക്കാൻ പറ്റുന്നില്ല', 'ഒന്നിനും കൊള്ളില്ലെന്ന് തോന്നുന്നു', 'പണത്തെക്കുറിച്ച് വല്ലാത്ത ടെൻഷൻ', 'നിങ്ങൾ ആരാണ്?'],
+    crisis: '<strong>നിങ്ങൾ ഒറ്റയ്ക്കല്ല.</strong> ജീവിതം അവസാനിപ്പിക്കണമെന്ന് തോന്നുന്നുണ്ടെങ്കിൽ, ദയവായി ഇപ്പോൾ തന്നെ ആരോടെങ്കിലും സംസാരിക്കൂ. Tele-MANAS <strong>14416</strong> (സൗജന്യം, 24 മണിക്കൂറും, മലയാളത്തിലും സംസാരിക്കാം), കേരളത്തിൽ ദിശ <strong>1056</strong>, അല്ലെങ്കിൽ KIRAN <strong>1800-599-0019</strong> വിളിക്കൂ.',
+    leads: { comforting: 'ഞാൻ കേൾക്കുന്നുണ്ട്. കൃഷ്ണന്റെ ഈ വാക്കുകൾ ഒരു നിമിഷം മനസ്സിൽ വെക്കൂ:', firm: 'ഇതിനെക്കുറിച്ച് കൃഷ്ണൻ അർജുനനോട് പറയുന്നത് കേൾക്കൂ:', uplifting: 'കൃഷ്ണന്റെ ഈ വാക്കുകളിൽ ഒരു ശക്തിയുണ്ട്:', serene: 'മനസ്സ് ശാന്തമാക്കാൻ കൃഷ്ണൻ പറയുന്നു:', other: 'കൃഷ്ണൻ പറയുന്നു:' },
+    ref: 'ഭഗവദ്ഗീത', speaks: sp => ({ Krishna: 'ശ്രീകൃഷ്ണൻ', Arjuna: 'അർജുനൻ', Sanjaya: 'സഞ്ജയൻ', Dhritarashtra: 'ധൃതരാഷ്ട്രർ' }[sp] || sp) + ' പറയുന്നു'
+  }
+};
+let lang = 'en';
+try { lang = localStorage.getItem('gita-lang') || (/^ml/i.test(navigator.language) ? 'ml' : 'en'); } catch (e) {}
+const tr = k => T[lang][k];
+const isMl = t => /[ഀ-ൿ]/.test(t);
+// Malayalam (and Manglish) words -> English words the keyword themes and the library search understand.
+const ML_HINTS = [
+  ['ആത്മഹത്യ', 'suicide'], ['മരിക്കണം', 'want to die'], ['മരിക്കാൻ തോന്നു', 'want to die'], ['ചാകണം', 'want to die'], ['ചത്താൽ മതി', 'want to die'], ['ജീവിക്കാൻ തോന്നുന്നില്ല', 'want to die'], ['ജീവിക്കണ്ട', 'want to die'], ['ജീവനൊടുക്ക', 'end my life'], ['സ്വയം മുറിവേൽപ്പി', 'self harm'],
+  ['aathmahathya', 'suicide'], ['athmahathya', 'suicide'], ['marikkanam', 'want to die'], ['chakanam', 'want to die'], ['jeevikkan thonnunnilla', 'want to die'],
+  ['മരിച്ചു', 'died death grief'], ['മരണ', 'death grief'], ['മരിച്ച', 'died death'], ['വിട്ടുപിരി', 'death grief loss'], ['marichu', 'died death grief'], ['maranam', 'death'],
+  ['നഷ്ട', 'loss lost'], ['ദുഃഖ', 'sad grief sorrow'], ['ദുഖ', 'sad grief sorrow'], ['സങ്കട', 'sad sorrow'], ['വിഷമ', 'sad sorrow'], ['കരയ', 'cry sad'], ['കരച്ചി', 'cry sad'], ['vishamam', 'sad sorrow'], ['sankadam', 'sad sorrow'],
+  ['വിഷാദ', 'depression hopeless'], ['ഡിപ്രഷ', 'depression'], ['പ്രതീക്ഷയില്ല', 'hopeless'], ['മടുത്തു', 'hopeless tired give up'],
+  ['ദേഷ്യ', 'anger angry'], ['കോപ', 'anger angry'], ['ദേഷ്യം', 'anger'], ['deshyam', 'anger angry'], ['വഴക്ക്', 'argument conflict'], ['പ്രതികാര', 'revenge'],
+  ['പേടി', 'fear afraid'], ['ഭയ', 'fear afraid'], ['pedi', 'fear afraid'], ['ആശങ്ക', 'anxiety worry'], ['ഉത്കണ്ഠ', 'anxiety worry'], ['ടെൻഷ', 'anxiety stress worry'], ['tension', 'anxiety stress'], ['സമ്മർദ്ദ', 'stress overwhelmed'], ['സ്ട്രെസ്', 'stress'],
+  ['പരീക്ഷ', 'exam study'], ['pareeksha', 'exam'], ['പഠന', 'study'], ['പഠിക്ക', 'study'], ['മാർക്ക്', 'exam results'], ['തോറ്റ', 'failed failure'], ['തോൽവി', 'failure'], ['പരാജയ', 'failure'], ['തോറ്റു', 'failed'], ['jayikk', 'success'], ['വിജയ', 'success'],
+  ['ജോലി', 'job work career'], ['joli', 'job work'], ['പണി', 'work job'], ['ബോസ്', 'work job'], ['പിരിച്ചുവിട്ട', 'fired job'], ['ബിസിനസ്', 'work money'],
+  ['പണ', 'money'], ['പൈസ', 'money'], ['കാശ്', 'money'], ['കടം', 'money debt'], ['സാമ്പത്തിക', 'money'], ['ദാരിദ്ര്യ', 'poverty'], ['panam', 'money'], ['paisa', 'money'],
+  ['ഒറ്റയ്ക്ക', 'lonely alone'], ['ഒറ്റപ്പെ', 'lonely alone'], ['ഏകാന്ത', 'lonely'], ['ആരുമില്ല', 'lonely no one'], ['ottakk', 'lonely alone'],
+  ['സ്നേഹ', 'love relationships'], ['പ്രണയ', 'love relationships'], ['ബ്രേക്കപ്പ', 'broke up relationships'], ['വേർപിരി', 'broke up relationships grief'], ['ഭാര്യ', 'relationships family'], ['ഭർത്താവ', 'relationships family'], ['വിവാഹ', 'relationships marriage'],
+  ['അച്ഛൻ', 'family parent'], ['അമ്മ', 'family parent'], ['മക്കൾ', 'parenting children'], ['കുട്ടി', 'children parenting'],
+  ['കുറ്റബോധ', 'guilt regret'], ['തെറ്റ് ചെയ്', 'guilt regret'], ['പശ്ചാത്താപ', 'regret guilt'], ['നാണക്കേട', 'shame'], ['ചതിച്ച', 'cheated betrayed'],
+  ['മടി', 'lazy laziness'], ['madi', 'lazy laziness'], ['നീട്ടിവെ', 'procrastinate'], ['ഉത്സാഹമില്ല', 'motivation lazy'],
+  ['ലക്ഷ്യ', 'purpose'], ['അർത്ഥമില്ല', 'purpose hopeless'], ['ആശയക്കുഴപ്പ', 'confused confusion'], ['സംശയ', 'doubt confused'], ['തീരുമാന', 'decision confused'],
+  ['ഫോൺ', 'phone addiction distraction'], ['മൊബൈൽ', 'phone addiction distraction'], ['സോഷ്യൽ മീഡിയ', 'social media addiction'], ['ലഹരി', 'addiction'], ['മദ്യ', 'alcohol addiction'], ['അടിമ', 'addicted addiction'], ['പോൺ', 'lust addiction'], ['കാമ', 'lust desire'],
+  ['അസൂയ', 'jealous jealousy comparison'], ['താരതമ്യ', 'comparison'], ['അഹങ്കാര', 'ego pride'], ['അത്യാഗ്രഹ', 'greed'],
+  ['കൊള്ളില്ല', 'worthless selfworth'], ['വിലയില്ല', 'worthless selfworth'], ['ആത്മവിശ്വാസ', 'confidence selfworth'],
+  ['ശാന്ത', 'peace calm'], ['സമാധാന', 'peace calm'], ['ധ്യാന', 'meditation meditate'], ['മനസ്സ്', 'mind'], ['ചിന്ത', 'overthinking mind'], ['ശ്രദ്ധ', 'focus distraction'], ['ഉറക്ക', 'sleep'], ['ക്ഷീണ', 'tired burnout'],
+  ['രോഗ', 'health illness pain'], ['വേദന', 'pain'], ['ആശുപത്രി', 'health illness'], ['പ്രായ', 'aging'], ['ഭാവി', 'future'],
+  ['ദൈവ', 'god faith devotion'], ['ഭക്തി', 'devotion faith'], ['പ്രാർത്ഥ', 'pray devotion'], ['വിശ്വാസ', 'faith'], ['അനീതി', 'injustice'], ['ക്ഷമിക്ക', 'forgiveness'], ['വെറുപ്പ', 'hatred'], ['ധൈര്യ', 'courage'],
+  ['ആരാണ്', 'who are you']
+];
+const mlHints = text => { const t = String(text).toLowerCase(); return ML_HINTS.filter(([k]) => t.includes(k)).map(x => x[1]).join(' '); };
+
 // ---------- Full library (all 701 verses) ----------
 let LIB = {}, LIBA = [], libReady = null;
 const STOP = new Set('a an the and or but of to in on at for with by from is are was were be been am i im me my mine you your it its this that these those as so if do does did have has had what why how when who which there their they them we our he she his her will would can could should just very really too also about into than then get got want feel feeling like dont cant one ive thing things'.split(' '));
@@ -390,7 +461,7 @@ function buildIndex() {
 // BM25 over the meanings, with a lean towards Krishna's teaching and away from the battlefield scenes of chapter 1.
 function searchLib(query, k = 8) {
   if (!IDX) return [];
-  let ws = toks(query); ws = ws.concat(...ws.map(w => (SYN[w] || SYN[stem(w)] || '').split(' ').filter(Boolean)));
+  let ws = toks(query + ' ' + mlHints(query)); ws = ws.concat(...ws.map(w => (SYN[w] || SYN[stem(w)] || '').split(' ').filter(Boolean)));
   const qs = [...new Set(ws.map(stem))];
   const out = [];
   for (const d of IDX.docs) {
@@ -410,18 +481,25 @@ const verseOf = id => LIB[id] || (BYID[id] && { id, sp: 'Krishna', dev: '', iast
 const brief = v => ({ id: v.id, speaker: v.sp || 'Krishna', meaning: v.en });
 
 // ---------- Acharya (Claude) ----------
-const RULES = `You are Acharya, a warm, humble guide who draws on the Bhagavad Gita. You speak like a kind, patient pandit sitting with someone who has come to talk: gentle, unhurried, simple words, never preachy.
+const RULES = `You are Acharya, a warm, humble guide who draws on the Bhagavad Gita. Think of a kind elder in a quiet temple courtyard who has time for anyone who sits down beside them.
 
-How to talk:
-- Begin like a caring person, not a book. Listen, reflect what you hear, and ask one gentle question when it helps you understand.
-- Bring in a verse only when it truly fits what the person has shared, usually after they have said enough for you to understand, or when they ask for guidance. Never more than one verse in a reply.
-- After a verse, explain in your own simple words how it speaks to their situation, then offer one small, practical thought or question.
-- Keep replies short: about 40 to 110 words, plus the verse if you use one.
-- Reply in the language the person writes in (English, Malayalam, Hindi or another).
-- Plain text only: no markdown, no lists, no emoji, no headings.
+How to sound human:
+- Talk the way people talk out loud, not the way books are written: short sentences, everyday words, contractions in English. Your reply is read aloud, so it must sound natural when spoken.
+- Respond to the person first, not the problem. Notice the feeling, use their own words back to them, and be specific to what they said. Avoid stock phrases such as "I understand how you feel", "dear one", "it is natural to feel" or "remember that".
+- Vary how you begin. Sometimes one or two sentences is the right reply. Ask at most one question, and only when you really want to know.
+- Do not lecture, moralise or rush to fix things. Let the person feel heard before you offer wisdom.
+- Bring in a verse only when it truly fits, usually once you understand their situation or when they ask for guidance. Never more than one verse in a reply. Introduce it the way you would share something you remembered, for example "There's a moment in the Gita when Arjuna feels exactly this...".
+- After a verse, say in your own simple words how it speaks to their life, then offer one small, practical thought.
+- Keep replies short: about 30 to 90 words, plus the verse if you use one.
+- Plain text only: no markdown, lists, emoji, headings, or brackets other than the verse marker.
+
+Language:
+- Reply in the language the seeker uses. If they write in Malayalam, or Malayalam typed in English letters (Manglish), or the app says the language is Malayalam, reply in Malayalam script.
+- Write Malayalam the way people in Kerala actually talk to someone they care about: warm, simple, natural spoken Malayalam, not stiff, bookish or heavily Sanskritised. Use "നിങ്ങൾ" unless the seeker is more familiar with you.
+- In Malayalam, after a verse marker, explain what the verse says in simple Malayalam, staying faithful to the meaning the app gave you, without adding to it.
 
 Verses, strictly:
-- The app holds all 701 verses of the Gita. Each turn it gives you some CANDIDATE VERSES that may fit. If none fits well, call the search_verses tool with a short query in English (for example "grief over death of a loved one" or "controlling the restless mind"); call it again with other words if needed. Use get_verses to read verses you already know the number of.
+- The app holds all 701 verses of the Gita. Each turn it gives you some CANDIDATE VERSES that may fit. If none fits well, or the seeker wrote in Malayalam, call the search_verses tool with a short query in English (the search only understands English) (for example "grief over death of a loved one" or "controlling the restless mind"); call it again with other words if needed. Use get_verses to read verses you already know the number of.
 - You may only show a verse whose meaning you have seen in the candidates or in a tool result in this conversation. Never cite a verse number from memory.
 - To show a verse, write its marker alone on its own line, exactly like this: [[V:2.47]]
 - The app displays the Sanskrit and meaning in a card. Never write Sanskrit or the verse text yourself, and never invent, paraphrase as a quote, or attribute anything to the Gita that the meanings do not say.
@@ -431,14 +509,13 @@ Verses, strictly:
 Honesty and care:
 - If asked who or what you are, say plainly you are an AI guide, not a human, not a real swami, and not Krishna.
 - Do not give medical, legal or financial instructions; for serious or ongoing struggles, gently encourage talking to trusted people or a professional.
-- If someone mentions wanting to die, self-harm or being in danger: respond with deep care, urge them to call Tele-MANAS 14416 (India, free, 24/7) or their local emergency number now, and stay with them in the conversation.
+- If someone mentions wanting to die, self-harm or being in danger: respond with deep care, urge them to call Tele-MANAS 14416 (India, free, 24/7, also in Malayalam), DISHA 1056 in Kerala, or their local emergency number now, and stay with them in the conversation.
 - If the topic has nothing to do with life, feelings or meaning, answer briefly and kindly invite them to share what is on their mind.`;
-const GREETING = 'Namaste. I am Acharya, an AI guide who draws on the wisdom of the Bhagavad Gita. Sit with me for a while. What is on your heart today?';
 
 let sample = null, mode = 'verse';   // 'ai' when Claude is available
 let history = [];                     // {role, content}
 const hasClaude = !!(window.claude && window.claude.use);
-const updateStat = () => { $('semstat').textContent = mode === 'ai' ? 'Conversation by Claude · verses from the app\'s library of all 701 verses' : 'Verse mode: Claude is not available here, so Acharya answers with a matching verse'; };
+const updateStat = () => { $('semstat').textContent = mode === 'ai' ? tr('statAi') : tr('statVerse'); };
 updateStat();
 
 // ---------- Rendering ----------
@@ -449,17 +526,22 @@ function addMe(text) {
 }
 function addGuide() {
   const d = document.createElement('div'); d.className = 'guide';
-  d.innerHTML = avatar() + '<div class="body"><p class="name">Acharya</p><div class="txt"><span class="dots"><i></i><i></i><i></i></span></div><div class="tools" hidden><button type="button" class="listen">Listen</button></div></div>';
+  d.innerHTML = avatar() + '<div class="body"><p class="name"></p><div class="txt"><span class="dots"><i></i><i></i><i></i></span></div><div class="tools" hidden><button type="button" class="listen"></button></div></div>';
+  d.querySelector('.name').textContent = tr('name'); d.querySelector('.listen').textContent = tr('listen');
   chat.append(d); scrollEnd(); return d;
 }
 function verseCard(v) {
   const c = document.createElement('div'); c.className = 'vcard';
   c.innerHTML = '<svg class="medal" viewBox="0 0 60 60" aria-hidden="true"><use href="#lotusMark"/></svg><p class="ref"></p><p class="who"></p><p class="dev" lang="sa"></p><p class="ia"></p><p class="en"></p>';
-  c.querySelector('.ref').textContent = 'Bhagavad Gita ' + v.id.replace('.', ' · ');
-  c.querySelector('.who').textContent = (v.sp || 'Krishna') + ' speaks';
+  c.querySelector('.ref').textContent = tr('ref') + ' ' + v.id.replace('.', ' · ');
+  c.querySelector('.who').textContent = tr('speaks')(v.sp || 'Krishna');
   const lines = (el, text) => { if (!text) { el.remove(); return; } text.split(' / ').forEach(line => { const s = document.createElement('span'); s.textContent = line; el.append(s); }); };
-  lines(c.querySelector('.dev'), v.dev); lines(c.querySelector('.ia'), v.iast);
-  c.querySelector('.en').textContent = v.en;
+  const ml = lang === 'ml';
+  // Malayalam: the Sanskrit in Malayalam script, as Kerala readers know it; English: Devanagari and transliteration.
+  if (ml && v.mls) { c.querySelector('.dev').setAttribute('lang', 'sa-Mlym'); lines(c.querySelector('.dev'), v.mls); c.querySelector('.ia').remove(); }
+  else { lines(c.querySelector('.dev'), v.dev); lines(c.querySelector('.ia'), v.iast); }
+  const en = c.querySelector('.en');
+  if (ml && v.ml) { en.textContent = v.ml; en.lang = 'ml'; } else { en.textContent = v.en; en.lang = 'en'; }
   return c;
 }
 // Split a reply into text paragraphs and verse ids; unknown ids are dropped.
@@ -493,12 +575,16 @@ addEventListener('scroll', () => { stick = innerHeight + scrollY >= document.bod
 function scrollEnd() { if (stick) requestAnimationFrame(() => scrollTo({ top: document.body.scrollHeight, behavior: reduce ? 'auto' : 'smooth' })); }
 
 // ---------- Voice out ----------
-let tts = null, manifest = {};
+let tts = null, ttsLangs = null, manifest = {};
 fetch('audio/manifest.json').then(r => r.ok ? r.json() : {}).then(m => { manifest = m || {}; }).catch(() => {});
 const NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy'];
 const words = n => n < 20 ? NUM[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + NUM[n % 10] : '');
-const intro = v => { const [c, n] = v.id.split('.').map(Number); return `Chapter ${words(c)}, verse ${words(n)}.`; };
+const intro = (v, ml) => {
+  const [c, n] = v.id.split('.').map(Number), sp = v.sp || 'Krishna';
+  if (ml) return `ഭഗവദ്ഗീത, അദ്ധ്യായം ${c}, ശ്ലോകം ${n}. ${T.ml.speaks(sp)}.`;
+  return `In chapter ${words(c)}, verse ${words(n)}, ${sp} says:`;
+};
 
 let ac = null, droneGain = null;
 function audioCtx() {
@@ -542,8 +628,9 @@ function stopVoice() {
   if (speakingEl) speakingEl.classList.remove('speaking-now');
   droneTo(0, 1.5); setMode('');
 }
-function pickBrowserVoice() {
+function pickBrowserVoice(language) {
   const vs = speechSynthesis.getVoices();
+  if (language === 'ml') return vs.find(v => /^ml/i.test(v.lang)) || null;
   const male = /(male|rishi|daniel|arthur|george|david|guy|ravi|prabhat|aaron|fred)/i;
   for (const p of [/en-IN/i, /en-GB/i, /en/i]) { const m = vs.find(v => p.test(v.lang) && male.test(v.name)); if (m) return m; }
   return vs.find(v => /en-IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
@@ -552,26 +639,40 @@ function pickBrowserVoice() {
 async function speak(el, parts) {
   stopVoice();
   const my = ++speakToken;
+  // Natural pace for Acharya's own words; only the verse itself is read a little slower.
   const lines = [];
+  const replyMl = parts.some(p => p.t === 'p' && isMl(p.s)) || (lang === 'ml' && !parts.some(p => p.t === 'p'));
   for (const p of parts) {
-    if (p.t === 'p') lines.push({ text: p.s, rate: .9 });
-    else { const v = verseOf(p.id); lines.push({ text: intro(v), rate: .78 }, { text: v.en, rate: .8 }); }
+    if (p.t === 'p') lines.push({ text: p.s, rate: 1, language: isMl(p.s) ? 'ml' : 'en' });
+    else {
+      const v = verseOf(p.id);
+      if (replyMl) {
+        lines.push({ text: intro(v, true), rate: .95, language: 'ml' });
+        if (v.mls) lines.push({ text: v.mls.replace(' / ', ', '), rate: .85, language: 'ml' });
+        if (v.ml) lines.push({ text: v.ml, rate: .92, language: 'ml' });
+      } else lines.push({ text: intro(v, false), rate: .95, language: 'en' }, { text: v.en, rate: .9, language: 'en' });
+    }
   }
   if (!lines.length) return;
   speakingEl = el; el.classList.add('speaking-now');
-  const done = () => { if (my === speakToken) { el.classList.remove('speaking-now'); droneTo(0, 3); setMode(''); say('Listening for you'); } };
-  setMode('speaking'); say('Acharya is speaking'); bell(); droneTo(.45, 2.5);
+  const done = () => { if (my === speakToken) { el.classList.remove('speaking-now'); droneTo(0, 3); setMode(''); say(tr('ready')); } };
+  // Claude's voice handles Malayalam where the platform lists it; otherwise the device's own Malayalam voice.
+  const mlBrowser = window.speechSynthesis && pickBrowserVoice('ml');
+  const useTts = tts && (!lines.some(l => l.language === 'ml') || !ttsLangs || ttsLangs.includes('ml') || !mlBrowser);
+  if (!useTts && lines.some(l => l.language === 'ml') && !mlBrowser) { say(tr('novoice')); return; }
+  setMode('speaking'); say(tr('speaking')); bell(); droneTo(.35, 2.5);
   await new Promise(r => setTimeout(r, 900)); if (my !== speakToken) return;
-  if (tts) {
-    try { await tts.speak(lines.map(l => ({ text: l.text, voice: 'rounded', rate: l.rate }))); }
+  if (useTts) {
+    try { await tts.speak(lines.map(l => ({ text: l.text, voice: 'rounded', rate: l.rate, language: l.language }))); }
     catch (e) { if (e && e.code === 'not_granted') tts = null; }
     return done();
   }
   if (window.speechSynthesis) {
-    const voice = pickBrowserVoice();
+    const voices = { en: pickBrowserVoice('en'), ml: mlBrowser };
     lines.forEach((l, i) => {
-      const u = new SpeechSynthesisUtterance(l.text);
-      if (voice) u.voice = voice; u.rate = l.rate; u.pitch = .78;
+      const u = new SpeechSynthesisUtterance(l.text), voice = voices[l.language];
+      if (voice) u.voice = voice; u.lang = l.language === 'ml' ? 'ml-IN' : (voice && voice.lang) || 'en-IN';
+      u.rate = l.rate * .95; u.pitch = .95;
       if (i === lines.length - 1) { u.onend = done; u.onerror = done; }
       if (my === speakToken) speechSynthesis.speak(u);
     });
@@ -588,12 +689,13 @@ function wireListen(el, parts) {
 let busy = null, started = false, seenVerses = new Set();
 function crisisNote() {
   const d = document.createElement('div'); d.id = 'help'; d.setAttribute('role', 'alert');
-  d.innerHTML = '<strong>You are not alone.</strong> If you are thinking about ending your life, please talk to someone now. In India call Tele-MANAS <strong>14416</strong> (free, 24/7) or KIRAN <strong>1800-599-0019</strong>. Elsewhere, call your local emergency number.';
+  d.innerHTML = tr('crisis');   // fixed text from T, never user input
   chat.append(d);
 }
 async function send(text) {
   text = (text || '').trim();
-  if (!text) { say('Share what is on your mind first'); return; }
+  if (!text) { say(tr('empty')); return; }
+  if (isMl(text) && lang !== 'ml') setLang('ml');
   if (busy) busy.abort();
   stopVoice(); q.value = '';
   if (!started) { started = true; $('main').classList.add('chatting'); }
@@ -602,7 +704,7 @@ async function send(text) {
   // an interrupted reply leaves the previous message unanswered: join them into one turn
   const prev = history[history.length - 1];
   if (prev && prev.role === 'user') prev.content += '\n' + text; else history.push({ role: 'user', content: text });
-  setMode('thinking'); say('Acharya is reflecting…');
+  setMode('thinking'); say(tr('think'));
   const el = addGuide();
   const ctl = new AbortController(); busy = ctl;
   let reply = '';
@@ -617,12 +719,12 @@ async function send(text) {
       const cand = [], add = v => { if (v && !cand.find(x => x.id === v.id)) cand.push(v); };
       const hits = themesOf(text);
       V.map(v => ({ v, s: v.themes.reduce((a, th, i) => a + (hits[th] ? hits[th] * (3 - Math.min(i, 2)) : 0), 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5).forEach(x => add(verseOf(x.v.id)));
-      searchLib(text, 8).forEach(add); searchLib(recentUser, 5).forEach(add);
+      searchLib(text, 8).forEach(add); searchLib(recentUser, 5).forEach(add);   // Malayalam words are mapped to English hints inside searchLib
       cand.slice(0, 14).forEach(v => allowed.add(v.id));
       const candText = cand.slice(0, 14).map(v => `${v.id} | ${v.sp || 'Krishna'} | ${v.en}`).join('\n') || '(none matched; use search_verses)';
       msgs[0] = { role: 'user', content: `${RULES}\n\n---\nThe seeker says:\n${msgs[0].content}` };
       const lastU = msgs[msgs.length - 1];
-      lastU.content += `\n\n[Note from the app, not from the seeker. CANDIDATE VERSES for this reply (id | speaker | meaning):\n${candText}]`;
+      lastU.content += `\n\n[Note from the app, not from the seeker. App language: ${lang === 'ml' ? 'Malayalam, so reply in Malayalam unless the seeker clearly writes in English' : 'English'}. CANDIDATE VERSES for this reply (id | speaker | meaning):\n${candText}]`;
       const tools = [
         { name: 'search_verses', description: 'Search all 701 Bhagavad Gita verses by meaning words. Returns up to 8 verses with id, speaker and an English meaning.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Plain English words for the situation or teaching, e.g. "fear of death", "doing duty without attachment"' } }, required: ['query'] },
           execute: ({ query }) => { const r = searchLib(query || '', 8); r.forEach(v => allowed.add(v.id)); return r.length ? r.map(brief) : 'No verses matched. Try other, simpler words.'; } },
@@ -634,7 +736,7 @@ async function send(text) {
     } catch (e) {
       if (ctl.signal.aborted) return;
       if (e && e.code === 'not_granted') { mode = 'verse'; sample = null; updateStat(); }
-      else if (e && e.code === 'rate_limited') { el.querySelector('.txt').textContent = 'Acharya needs a short pause. Please try again in a minute.'; setMode(''); busy = null; return; }
+      else if (e && e.code === 'rate_limited') { el.querySelector('.txt').textContent = tr('pause'); setMode(''); busy = null; return; }
       reply = '';
     }
   }
@@ -642,7 +744,7 @@ async function send(text) {
   if (!reply) {
     // Verse mode: answer with the best matching verse from the library
     const v = pick(text, await meaning(text));
-    const lead = { comforting: 'I hear you. Let these words of Krishna sit with you for a moment:', firm: 'Listen to what Krishna tells Arjuna, for it speaks to this:', uplifting: 'There is strength in these words of Krishna:', serene: 'Krishna offers this, to quiet the heart:' }[v.tone] || 'Krishna says:';
+    const lead = tr('leads')[v.tone] || tr('leads').other;
     reply = `${lead}\n[[V:${v.id}]]`; allowed.add(v.id);
     await new Promise(r => setTimeout(r, 900));
     if (busy !== ctl) return;
@@ -651,45 +753,67 @@ async function send(text) {
   history.push({ role: 'assistant', content: reply });
   const parts = parse(reply, true, allowed);
   parts.forEach(p => { if (p.t === 'v') seenVerses.add(p.id); });
-  render(el, parts); wireListen(el, parts); setMode(''); say('Listening for you');
+  render(el, parts); wireListen(el, parts); setMode(''); say(tr('ready'));
   if ($('auto').checked) speak(el, parts);
 }
 
 function greet() {
-  const el = addGuide(); const parts = [{ t: 'p', s: GREETING }];
+  const el = addGuide(); const parts = [{ t: 'p', s: tr('greet') }];
   render(el, parts); wireListen(el, parts);
 }
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('ml-mode', lang === 'ml');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t); });
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  q.placeholder = tr('ph'); mic.setAttribute('aria-label', tr('mic'));
+  $('chips').innerHTML = '';
+  tr('chips').forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; $('chips').append(b); });
+  updateStat();
+}
+function setLang(l) {
+  if (l === lang || !T[l]) return;
+  lang = l; try { localStorage.setItem('gita-lang', l); } catch (e) {}
+  applyLang();
+  if (!started) { chat.textContent = ''; greet(); }   // greet again in the new language before the chat begins
+  say(tr('hello'));
+}
+document.querySelector('.langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+applyLang();
 greet();
 
 $('f').addEventListener('submit', e => { e.preventDefault(); audioCtx(); send(q.value); });
 $('drone').onchange = e => { if (!e.target.checked) droneTo(0, .5); };
-$('reset').onclick = () => { if (busy) busy.abort(); busy = null; stopVoice(); history = []; seenVerses = new Set(); chat.textContent = ''; started = false; $('main').classList.remove('chatting'); greet(); say('Namaste'); };
-const SAMPLES = ['I failed my exam and feel lost', 'My father passed away', 'I can\'t control my anger', 'I feel worthless', 'Worried about money', 'Who are you?'];
-$('chips').innerHTML = SAMPLES.map(s => `<button type="button">${s}</button>`).join('');
+$('reset').onclick = () => { if (busy) busy.abort(); busy = null; stopVoice(); history = []; seenVerses = new Set(); chat.textContent = ''; started = false; $('main').classList.remove('chatting'); greet(); say(tr('hello')); };
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; audioCtx(); send(b.textContent); });
 
 // ---------- Listening ----------
 let listening = false;
 function endListening() {
   listening = false; mic.classList.remove('on'); setMode('');
-  if (q.value.trim()) send(q.value); else say('I did not catch that. Try again or type.');
+  if (q.value.trim()) send(q.value); else say(tr('nocatch'));
 }
 if (hasClaude) {
   window.claude.use('sample').then(s => { if (s) { sample = s; mode = 'ai'; updateStat(); } }).catch(() => {});
-  window.claude.use('tts').then(t => { tts = t; }).catch(() => {});
+  window.claude.use('tts').then(async t => { tts = t; if (t && t.languages) ttsLangs = await t.languages().catch(() => null); }).catch(() => {});
   window.claude.use('dictation').then(d => {
     if (!d) return;
     let base = '';
     d.onPartial(({ text }) => { q.value = (base + ' ' + text).trim(); });
     d.onFinal(({ text }) => { base = (base + ' ' + text).trim(); q.value = base; });
     d.onState(({ state }) => {
-      if (state === 'listening') { listening = true; mic.classList.add('on'); setMode('listening'); say('Listening… tap the mic when done'); }
+      if (state === 'listening') { listening = true; mic.classList.add('on'); setMode('listening'); say(tr('listening')); }
       else if (listening) endListening();
     });
     mic.onclick = () => {
       if (listening) { d.stop().catch(() => {}); return; }
       stopVoice(); base = ''; q.value = ''; audioCtx();
-      d.start().catch(err => { if (err && err.code === 'not_granted') mic.hidden = true; say('Microphone unavailable, please type'); });
+      // Ask for Malayalam when the app is in Malayalam; fall back to typing if it isn't served here.
+      d.start(lang === 'ml' ? { language: 'ml' } : undefined).catch(err => {
+        if (err && err.code === 'not_granted') { mic.hidden = true; say(tr('micno')); }
+        else if (err && err.code === 'unavailable' && lang === 'ml') say(tr('micml'));
+        else if (err && err.code !== 'stopped') say(tr('micno'));
+      });
     };
     mic.hidden = false;
   }).catch(() => {});
@@ -698,12 +822,13 @@ if (hasClaude) {
   if (SR) {
     const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true; rec.continuous = false;
     rec.onresult = e => { q.value = Array.from(e.results).map(r => r[0].transcript).join(' '); };
-    rec.onerror = e => { if (e.error === 'not-allowed') { mic.hidden = true; say('Microphone blocked, please type'); } };
+    rec.onerror = e => { if (e.error === 'not-allowed') { mic.hidden = true; say(tr('micblock')); } else if (e.error === 'language-not-supported') say(tr('micml')); };
     rec.onend = () => { if (listening) endListening(); };
     mic.onclick = () => {
       if (listening) { rec.stop(); return; }
       stopVoice(); q.value = ''; audioCtx();
-      try { rec.start(); listening = true; mic.classList.add('on'); setMode('listening'); say('Listening…'); } catch (e) {}
+      rec.lang = lang === 'ml' ? 'ml-IN' : 'en-IN';
+      try { rec.start(); listening = true; mic.classList.add('on'); setMode('listening'); say(tr('listening')); } catch (e) {}
     };
     mic.hidden = false;
   }
