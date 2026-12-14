@@ -13,10 +13,12 @@ Speak or type; replies are read aloud in a slow, deep voice over a soft tanpura 
 - **Verse mode (anywhere else, or when Claude is unavailable):** Acharya answers with the best matching verse.
 
 ## Malayalam
-Use the English / മലയാളം switch at the top (typing in Malayalam script switches it too). In Malayalam:
+On the first visit the app asks the visitor to choose English or Malayalam; the Language menu at the top changes
+it later, and the choice is remembered. Acharya always replies in the chosen language, even when the visitor
+writes in the other one (English or Manglish typed in Malayalam mode still gets a Malayalam reply). In Malayalam:
 - The page text, greeting, sample questions and helpline note are in Malayalam (Tele-MANAS 14416 speaks
   Malayalam; DISHA 1056 is Kerala's helpline).
-- Acharya replies in natural spoken Malayalam, and also understands Manglish.
+- Acharya replies in natural spoken Malayalam, and understands English and Manglish too.
 - Verse cards show the Sanskrit in Malayalam script. The 44 hand-picked verses also have a Malayalam meaning
   (`tools/meanings_ml/curated.json`); for the others Acharya explains the meaning in Malayalam.
 - Replies are read aloud in Malayalam: the verse number, the shloka in Malayalam script, then the meaning.

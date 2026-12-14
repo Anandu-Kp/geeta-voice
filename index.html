@@ -86,9 +86,21 @@ h1{font:400 clamp(36px,7.5vw,52px)/1.05 "Tiro Devanagari Sanskrit","Noto Serif M
 .dev{font:400 19px/1.75 "Tiro Devanagari Sanskrit","Noto Serif Malayalam",serif;color:#ffe9b0;margin:8px 0 2px}
 .dev span,.ia span{display:block}
 .ia{font:italic 14px/1.6 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;color:var(--pink);opacity:.85;margin:4px 0 10px}
-.langs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;margin:4px 0 2px}
-.langs button{font:600 15px Mukta,"Noto Sans Malayalam",sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:24px;background:transparent;color:var(--soft);cursor:pointer;transition:background .4s,color .4s}
-.langs button[aria-pressed=true]{background:linear-gradient(#ffe39a,#e0a93a);color:#2a1606}
+.langs{display:inline-flex;align-items:center;gap:8px;margin:4px 0 2px;color:var(--soft);font-size:15px}
+.langs select{font:600 15px Mukta,"Noto Sans Malayalam",sans-serif;min-height:44px;padding:0 36px 0 16px;border:1px solid #f0c35a88;border-radius:24px;color:var(--ink);cursor:pointer;
+  appearance:none;background:#15144b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0c35a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+.langs select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#chooser{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#07072bcc;backdrop-filter:blur(6px)}
+#chooser[hidden]{display:none}
+.choose-card{max-width:420px;width:100%;text-align:center;padding:34px 22px 22px;border-radius:22px;background:linear-gradient(#1d1a55,#0f0f38);
+  border:1.5px solid #f0c35aaa;box-shadow:inset 0 0 0 5px #0f0f38,inset 0 0 0 6px #f0c35a44,0 0 60px #f0c35a33;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.choose-card .medal{position:static;transform:none;width:56px;height:56px;margin:0 auto 10px;display:block}
+.choose-card h2{font:400 26px/1.35 "Tiro Devanagari Sanskrit","Noto Serif Malayalam",serif;color:var(--gold);margin:0 0 18px}
+.choose-card h2 span{display:block;font-size:22px}
+.choose-btns{display:grid;gap:12px}
+.choose-btns button{font:600 20px Mukta,"Noto Sans Malayalam",sans-serif;min-height:58px;border-radius:30px;border:1.5px solid #f0c35a99;background:#ffffff0a;color:var(--ink);cursor:pointer;transition:background .3s,transform .3s}
+.choose-btns button:hover,.choose-btns button:focus-visible{background:linear-gradient(#ffe39a,#e0a93a);color:#2a1606;transform:translateY(-1px);outline:none}
+.choose-card p{color:var(--soft);font-size:14px;margin:16px 0 0}
 .ml-mode .body,.ml-mode .en{line-height:1.75}
 .who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:2px 0 0}
 .en{font:400 18px/1.55 "Tiro Devanagari Sanskrit",Georgia,"Noto Serif Malayalam",serif;margin:0;color:#fff3d0}
@@ -138,7 +150,8 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
 <main id="main">
   <h1 data-t="h1">Ask the Gita</h1>
   <p class="sub" data-t="sub">Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.</p>
-  <div class="langs" role="group" aria-label="Language / ഭാഷ"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ml" lang="ml">മലയാളം</button></div>
+  <label class="langs"><span data-t="langLabel">Language</span>
+    <select id="langSel"><option value="en" lang="en">English</option><option value="ml" lang="ml">മലയാളം</option></select></label>
 
   <div id="halo" aria-hidden="true">
     <svg viewBox="0 0 400 400">
@@ -185,6 +198,15 @@ footer{position:relative;z-index:1;background:#04122a;color:#8f8ab5;font-size:13
   </div>
   <p id="semstat" class="semstat"></p>
 </main>
+
+<div id="chooser" hidden role="dialog" aria-modal="true" aria-labelledby="chooseT">
+  <div class="choose-card">
+    <svg class="medal" viewBox="0 0 60 60" aria-hidden="true"><use href="#lotusMark"/></svg>
+    <h2 id="chooseT">Choose your language <span lang="ml">ഭാഷ തിരഞ്ഞെടുക്കുക</span></h2>
+    <div class="choose-btns"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ml" lang="ml">മലയാളം</button></div>
+    <p>You can change it any time at the top.<br><span lang="ml">മുകളിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</span></p>
+  </div>
+</div>
 
 <div id="bar">
   <form id="f">
@@ -384,7 +406,7 @@ function pick(text, sims) {
 // ---------- Language ----------
 const T = {
   en: {
-    h1: 'Ask the Gita', sub: 'Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.',
+    langLabel: 'Language', h1: 'Ask the Gita', sub: 'Talk with Acharya, an AI guide who listens and answers with the wisdom of the Bhagavad Gita.',
     name: 'Acharya', ph: 'Share what is on your mind…', send: 'Send', drone: 'Tanpura drone', auto: 'Speak replies', reset: 'New conversation', listen: 'Listen', mic: 'Speak to Acharya',
     footer: 'Acharya is an AI, not a person or a teacher of any tradition. Verses come only from the app\'s checked library: Sanskrit is public domain; English meanings were written for this app. Not medical, legal or financial advice.',
     greet: 'Namaste. I\'m Acharya, an AI guide who draws on the wisdom of the Bhagavad Gita. Sit with me for a while. What\'s on your heart today?',
@@ -399,7 +421,7 @@ const T = {
     ref: 'Bhagavad Gita', speaks: sp => sp + ' speaks'
   },
   ml: {
-    h1: 'ഗീതയോട് ചോദിക്കാം', sub: 'ആചാര്യയോട് സംസാരിക്കൂ. നിങ്ങളെ കേട്ട്, ഭഗവദ്ഗീതയുടെ ജ്ഞാനത്തോടെ മറുപടി പറയുന്ന ഒരു AI വഴികാട്ടി.',
+    langLabel: 'ഭാഷ', h1: 'ഗീതയോട് ചോദിക്കാം', sub: 'ആചാര്യയോട് സംസാരിക്കൂ. നിങ്ങളെ കേട്ട്, ഭഗവദ്ഗീതയുടെ ജ്ഞാനത്തോടെ മറുപടി പറയുന്ന ഒരു AI വഴികാട്ടി.',
     name: 'ആചാര്യ', ph: 'ഇവിടെ എഴുതൂ…', send: 'അയക്കൂ', drone: 'തംബുരു നാദം', auto: 'മറുപടി ഉറക്കെ കേൾക്കാം', reset: 'പുതിയ സംഭാഷണം', listen: 'കേൾക്കുക', mic: 'ആചാര്യയോട് സംസാരിക്കൂ',
     footer: 'ആചാര്യ ഒരു AI ആണ്; ഒരു വ്യക്തിയോ ഏതെങ്കിലും പരമ്പരയിലെ ഗുരുവോ അല്ല. ശ്ലോകങ്ങൾ ആപ്പിലെ പരിശോധിച്ച ശേഖരത്തിൽ നിന്ന് മാത്രം: സംസ്കൃതം പൊതുസ്വത്താണ്; അർത്ഥങ്ങൾ ഈ ആപ്പിനായി എഴുതിയതാണ്. ഇത് വൈദ്യ, നിയമ, സാമ്പത്തിക ഉപദേശമല്ല.',
     greet: 'നമസ്കാരം. ഞാൻ ആചാര്യ, ഭഗവദ്ഗീതയുടെ ജ്ഞാനത്തിൽ നിന്ന് സംസാരിക്കുന്ന ഒരു AI വഴികാട്ടിയാണ്. കുറച്ചുനേരം എന്റെ കൂടെ ഇരിക്കൂ. ഇന്ന് മനസ്സിൽ എന്താണ്?',
@@ -415,7 +437,9 @@ const T = {
   }
 };
 let lang = 'en';
-try { lang = localStorage.getItem('gita-lang') || (/^ml/i.test(navigator.language) ? 'ml' : 'en'); } catch (e) {}
+let chosen = null;
+try { chosen = localStorage.getItem('gita-lang'); } catch (e) {}
+lang = T[chosen] ? chosen : (/^ml/i.test(navigator.language) ? 'ml' : 'en');
 const tr = k => T[lang][k];
 const isMl = t => /[ഀ-ൿ]/.test(t);
 // Malayalam (and Manglish) words -> English words the keyword themes and the library search understand.
@@ -494,7 +518,7 @@ How to sound human:
 - Plain text only: no markdown, lists, emoji, headings, or brackets other than the verse marker.
 
 Language:
-- Reply in the language the seeker uses. If they write in Malayalam, or Malayalam typed in English letters (Manglish), or the app says the language is Malayalam, reply in Malayalam script.
+- The seeker has chosen a language in the app, and the app tells you which in its note each turn. Always reply in that language, whatever language the seeker writes in. If Malayalam is chosen and they write in English or Manglish (Malayalam typed in English letters), still reply in Malayalam script; if English is chosen and they write in Malayalam, still reply in English. Understand them in any language.
 - Write Malayalam the way people in Kerala actually talk to someone they care about: warm, simple, natural spoken Malayalam, not stiff, bookish or heavily Sanskritised. Use "നിങ്ങൾ" unless the seeker is more familiar with you.
 - In Malayalam, after a verse marker, explain what the verse says in simple Malayalam, staying faithful to the meaning the app gave you, without adding to it.
 
@@ -695,7 +719,6 @@ function crisisNote() {
 async function send(text) {
   text = (text || '').trim();
   if (!text) { say(tr('empty')); return; }
-  if (isMl(text) && lang !== 'ml') setLang('ml');
   if (busy) busy.abort();
   stopVoice(); q.value = '';
   if (!started) { started = true; $('main').classList.add('chatting'); }
@@ -724,7 +747,7 @@ async function send(text) {
       const candText = cand.slice(0, 14).map(v => `${v.id} | ${v.sp || 'Krishna'} | ${v.en}`).join('\n') || '(none matched; use search_verses)';
       msgs[0] = { role: 'user', content: `${RULES}\n\n---\nThe seeker says:\n${msgs[0].content}` };
       const lastU = msgs[msgs.length - 1];
-      lastU.content += `\n\n[Note from the app, not from the seeker. App language: ${lang === 'ml' ? 'Malayalam, so reply in Malayalam unless the seeker clearly writes in English' : 'English'}. CANDIDATE VERSES for this reply (id | speaker | meaning):\n${candText}]`;
+      lastU.content += `\n\n[Note from the app, not from the seeker. Chosen language: ${lang === 'ml' ? 'Malayalam. Reply only in Malayalam script, even though the seeker may write in English' : 'English. Reply only in English, even though the seeker may write in Malayalam'}. CANDIDATE VERSES for this reply (id | speaker | meaning):\n${candText}]`;
       const tools = [
         { name: 'search_verses', description: 'Search all 701 Bhagavad Gita verses by meaning words. Returns up to 8 verses with id, speaker and an English meaning.', inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Plain English words for the situation or teaching, e.g. "fear of death", "doing duty without attachment"' } }, required: ['query'] },
           execute: ({ query }) => { const r = searchLib(query || '', 8); r.forEach(v => allowed.add(v.id)); return r.length ? r.map(brief) : 'No verses matched. Try other, simpler words.'; } },
@@ -765,7 +788,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.body.classList.toggle('ml-mode', lang === 'ml');
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t); });
-  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  $('langSel').value = lang;
   q.placeholder = tr('ph'); mic.setAttribute('aria-label', tr('mic'));
   $('chips').innerHTML = '';
   tr('chips').forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; $('chips').append(b); });
@@ -778,9 +801,21 @@ function setLang(l) {
   if (!started) { chat.textContent = ''; greet(); }   // greet again in the new language before the chat begins
   say(tr('hello'));
 }
-document.querySelector('.langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+function remember(l) { try { localStorage.setItem('gita-lang', l); } catch (e) {} }
+$('langSel').addEventListener('change', e => { setLang(e.target.value); remember(lang); });
 applyLang();
-greet();
+// First visit: ask which language before Acharya greets.
+if (T[chosen]) greet();
+else {
+  const ch = $('chooser'); ch.hidden = false;
+  ch.querySelector('button[data-l="' + lang + '"]').focus();
+  ch.addEventListener('click', e => {
+    const b = e.target.closest('button[data-l]'); if (!b) return;
+    remember(b.dataset.l); setLang(b.dataset.l); ch.hidden = true;
+    if (!chat.childElementCount) greet();
+    audioCtx(); q.focus();
+  });
+}
 
 $('f').addEventListener('submit', e => { e.preventDefault(); audioCtx(); send(q.value); });
 $('drone').onchange = e => { if (!e.target.checked) droneTo(0, .5); };
